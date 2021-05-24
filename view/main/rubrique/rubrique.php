@@ -1,0 +1,101 @@
+<?php 
+include_once '../../../setting.php';
+$rubrique = new RubriquesManager($db);
+$dossier = new DossiersManager($db);
+$document = new DocumentsManager($db);
+?>
+<!-- Liste des rubriques -->
+<div class="panel-heading explo_rub_liT">Liste de rubriques</div>
+<div class="panel-body text-muted explo_rub_li">
+    <p id="resultat"></p>
+
+  <!-- List group -->
+  <ul class="list-group">
+    <li class="list-group-item text-danger li_column" style="background: #f2dede !important;">
+        <span>Titre</span>
+        <span>dossiers</span>
+        <span>documents</span>
+        <span>Ouvrir</span>
+        <!-- <span>Importer</span> -->
+        <span>Plus</span>
+    </li>
+    <?php
+    $rubriqueList = $rubrique->getList();
+    if (!empty($rubriqueList)) {
+        $i=1;
+        foreach ($rubriqueList as $row) {
+            $id_rubrique = $row->id_rubrique();
+            $dossier_use = $dossier->getListRub($id_rubrique);
+            $total = 0;
+            //on compte le nombre de documents ajoutés
+            if (!empty($dossier_use)) {
+                foreach ($dossier_use as $row1) {
+                    $id_dossier = $row1->id_dossier();
+                    $doc_use = $document->getList_idDoss($id_dossier);
+                    $total +=count($doc_use);
+
+                }
+            }
+            //on compte le nombre de dossiers ajoutés
+            $nbr_dossier = count($dossier_use);
+            //on definit les élement de traitement
+            $traitementMan = new TraitementManager($db);
+            $traitement = $traitementMan->getRub($id_rubrique);
+            //on recupère le nom de la personne qui a créé la rubrique
+            $id_personne = $traitement->id_personne();
+            $personneMan= new PersonnesManager($db);
+            $personne = $personneMan->get($id_personne);
+            $nom_personne = $personne->nom_personne()." ".$personne->prenom_personne();
+            ?>
+            <li class="list-group-item li_column result_search">
+                <span class="rub_name"><?=$row->nom_rubrique()?></span>
+                <span>
+                    <?=$nbr_dossier?>
+                    <span class="glyphicon glyphicon-list-alt"></span>
+                </span>
+                <span>
+                    <?=$total?>
+                    <span class="glyphicon glyphicon-file"></span>
+                </span>
+                <span class="glyphicon glyphicon-folder-close open_rub"></span>
+                <!-- <span class="glyphicon glyphicon-download-alt down_rub"></span> -->
+                <span class="glyphicon glyphicon-plus-sign plus_rub"></span>
+                <span class="glyphicon glyphicon-minus-sign minus_rub"></span>
+            </li>
+            <li class="list-group-item detail_rub">
+                <input type="hidden" name="id_rubrique" value="<?=$id_rubrique?>">
+                <ul class="list-group">
+                    <li class="list-group-item text-muted">
+                        <span class="traite_explo_span">Créé le :</span>
+                        <span><?=$traitement->date_traitement()?></span>
+                    </li>
+                    <li class="list-group-item text-muted">
+                        <span class="traite_explo_span">Créé par :</span>
+                        <span>Mr <?=$nom_personne?></span>
+                    </li>
+                    <li class="list-group-item text-muted">
+                        <span class="traite_explo_span">Description :</span>
+                        <span><?=$traitement->description_traitement()?></span>
+                    </li>
+                </ul>
+            </li>
+            <?php 
+            $i++;
+        }
+    }
+    else{
+        ?>
+        <li class="list-group-item text-muted">Aucune rubrique n'a été ajoutée: Votre base de donnée est vide.</li>
+        <?php
+    }
+    ?>
+  </ul>
+</div>
+<!-- Liste des dosiers de la rubrique selectionnée -->
+<div class="panel-body text-muted" id="dossierList">
+    <!-- dossiers chargées avec ajax-->
+</div>
+<!-- Liste des documents du dossier selectionné -->
+<div class="panel-body text-muted" id="documentList">
+    <!-- documents chargées avec ajax-->
+</div>

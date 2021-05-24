@@ -1,0 +1,50 @@
+<?php 
+/**
+ * classe des rubriques
+ */
+class Rubriques
+{	private $_id_rubrique;
+	private $_nom_rubrique;
+	public function __construct(array $donnees)
+	{
+		foreach ($donnees as $key => $value)
+		{
+			$method = 'set'.ucfirst($key);
+			if (method_exists($this, $method))
+			{
+				// On appelle le setter.
+				$this->$method($value);
+			}
+		}
+	}
+	//definition de getters
+	public function id_rubrique(){
+		return $this->_id_rubrique;
+	}
+	public function nom_rubrique()
+	{
+		return $this->_nom_rubrique;
+	}
+	//definition des setters
+
+	public function setId_rubrique($id_rubrique)
+	{
+		$id_rubrique = (int) $id_rubrique;
+		// On vérifie ensuite si ce nombre est bien strictementpositif.
+		if ($id_rubrique > 0)
+		{
+			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
+			$this->_id_rubrique = $id_rubrique;
+		}
+	}
+
+	public function setNom_rubrique($nom_rubrique)
+	{
+		// On vérifie qu'il s'agit bien d'une chaîne de caractères.
+		if (is_string($nom_rubrique))
+		{
+			$this->_nom_rubrique = $nom_rubrique;
+		}
+	}
+}
+?>
