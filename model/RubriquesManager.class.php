@@ -51,6 +51,24 @@ class RubriquesManager
 		} 
 		return $infos;
 	}
+	public function getListById($id_admin=null, $id_etab=null)
+	{
+		// Retourne la liste de toutes les rubrique.
+		if ($id_admin!=null) {
+			$id_amdin = (int)$id_amdin;
+			$q = $this->_db->query('SELECT * FROM rubriques WHERE id_admin = '.$id_amdin.' ORDER BY id_rubrique');
+		}
+		elseif ($id_etab!=null) {
+			$id_amdin = (int)$id_amdin;
+			$q = $this->_db->query('SELECT * FROM rubriques WHERE id_etab = '.$id_etab.' ORDER BY id_rubrique');
+		}
+		$infos = array();
+		while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
+		{
+			$infos[] = new Rubriques($donnees);
+		} 
+		return $infos;
+	}
 	public function update(Rubriques $rubrique)
 	{
 		// Prépare une requête de type UPDATE.

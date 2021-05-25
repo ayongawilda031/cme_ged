@@ -75,10 +75,23 @@ class Outils
 			'INS' => 'insab.png',
 			'FS' => 'faculte.png',
 		);
+		$id = array(
+			'EPM' => 1,
+			'ED' => 2,
+			'INS' => 3,
+			'FS' => 4,
+		);
 		$retour = 'USTM.png';
 		$couleur = '';
 		$text ='';
 		$classe = '';
+		$groupe = 'institution';
+		$id_recup = '';
+		$typeId = 'id_admin'; 
+		$idS = array(
+			'RT' => 1, 
+			'SG' => 2,
+		);
 		foreach ($donnee1 as $key => $value)
 		{
             //on sécurise l'entrée
@@ -91,14 +104,36 @@ class Outils
 				$couleur = 'background-color :#fff !important;';
 				$text ='color :#485664 !important;';
 				$classe = $value.'1';
+				$groupe = 'etablissement';
+				$id_recup = $id[$value];
+				$typeId = 'id_etab';
 				break;
 			}
 		}
+		//on test si le groupe nous retourne une institution
+		if ($groupe == 'institution') {
+			foreach ($donnee1 as $key => $value)
+			{
+				//on sécurise l'entrée
+				$value = htmlspecialchars(trim($value));
+				//fin
+				//$method = 'set'.ucfirst($key);
+				if (array_key_exists($value, $idS))
+				{
+					$id_recup = $idS[$value];
+					break;
+				}
+			}
+		} 
+		
 		$r = array(
 			'retour' => $retour,
 			'couleur' => $couleur,
 			'text' => $text,
 			'classe' => $classe,
+			'groupe' =>$groupe,
+			'id_recup' =>$id_recup,
+			'typeId' => $typeId,
 		);
 		return $r;
 	}

@@ -151,6 +151,7 @@
             <h1 id="h1_rub"><span class="glyphicon glyphicon-arrow-left text-danger retour_menu"></span>Ajouter une <span class="hidden-xs">nouvelle </span>rubrique</h1>
             <p class="text-justify">
                 Bonjour <?=$_SESSION['nom_personne']?>, sur cette interface vous pouvez ajouter un nouvelle rubrique :
+                <?=$outil1->check_img($_GET)['groupe'].' +'.$outil1->check_img($_GET)['typeId'].' ='.$outil1->check_img($_GET)['id_recup']?>
             </p>
         </div>
         <div class="col-xs-12">
