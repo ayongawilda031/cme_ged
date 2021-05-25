@@ -59,8 +59,11 @@ class RubriquesManager
 			$q = $this->_db->query('SELECT * FROM rubriques WHERE id_admin = '.$id_amdin.' ORDER BY id_rubrique');
 		}
 		elseif ($id_etab!=null) {
-			$id_amdin = (int)$id_amdin;
+			$id_etab = (int)$id_etab;
 			$q = $this->_db->query('SELECT * FROM rubriques WHERE id_etab = '.$id_etab.' ORDER BY id_rubrique');
+		}
+		else {
+			$q = $this->_db->query('SELECT * FROM rubriques ORDER BY id_rubrique');
 		}
 		$infos = array();
 		while ($donnees = $q->fetch(PDO::FETCH_ASSOC))

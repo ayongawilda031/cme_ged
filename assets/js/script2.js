@@ -52,13 +52,14 @@ $(document).ready(function() {
       //alert('ok is running');
       /*var id_admin='';
       var id_etab='';*/
+      var onglet_check = $('#onglet_check').val();
       var groupe_check = $('#groupe_check').val();
       /*var name_groupe_check = $('#groupe_rubrique_check').attr('name');*/
       var id_groupe_check = $('#groupe_rubrique_check').val();
 
       var nom_rub = $('#nom_rubrique').val();
       var description_rub = $('#description_ru').val();
-      $.post('controller/main/controller_rub.php', {nom_rubrique: nom_rub, description_ru:description_rub, id:id_groupe_check, groupe:groupe_check}, function(data, textStatus, xhr) {
+      $.post('controller/main/controller_rub.php', {nom_rubrique: nom_rub, description_ru:description_rub, id:id_groupe_check, groupe:groupe_check, onglet:onglet_check}, function(data, textStatus, xhr) {
         
         if (data=='caractere existant') {
           $('#alert_no_ru').show();

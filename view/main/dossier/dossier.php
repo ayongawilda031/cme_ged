@@ -1,7 +1,22 @@
 <?php 
 include_once '../../../setting.php';
+include_once '../../../controller/Outils.class.php';
+$outil1 = new Outils($_GET);
 $rubrique = new RubriquesManager($db);
-$rubrique_list = $rubrique->getList();
+
+$type_inst = $outil1->check_img($_GET)['groupe'];
+$id_inst = $outil1->check_img($_GET)['onglet'];
+
+if ($type_inst == 'institution') {
+    $rubrique_list = $rubrique->getListById($id_inst, null);
+}
+else if ($type_inst == 'etablissement') {
+    $rubrique_list = $rubrique->getListById(null, $id_inst);
+}
+else{
+    $rubrique_list = $rubrique->getList();
+}
+
 if (!empty($rubrique_list)){ ?>
   <form  method="POST" class="form-horizontal connect_form">
         <!--Interface de connection-->
@@ -23,7 +38,8 @@ if (!empty($rubrique_list)){ ?>
                 </div>
             </div>
             <div class="form-group">
-                <label for="rubrique_dossier" class="col-sm-2 control-label">Rubrique</label>    
+                <label for="rubrique_dossier" class="col-sm-2 control-label">Rubrique</label> 
+                <input type="hidden" id="onglet_doss_check" name="onglet_doss" value="<?=$outil1->check_img($_GET)['onglet']?>">   
                 
                 <div class="col-xs-12 col-sm-10">
                     <select id="rubrique_dossier" name="nom_rubrique_dossier" class="form-control control_border">

@@ -825,8 +825,9 @@ $(document).ready(function(){
   });
   //interface d'ajout de nouveau dossier
   $('#span4, #span4_1, #span4_doss').click(function() {
+    var vvvv = $('#vvvv').val();
     //on charge l'interface d'ajout de document
-    $('#dossier_div').load('view/main/dossier/dossier.php', function(){
+    $('#dossier_div').load('view/main/dossier/dossier.php?section='+vvvv+'', function(){
       //script de basculement vers l'interface d'ajout de rubrique      
       $('#span3_32, #span3_42').click(function() {
         ////$('#span3_4').remove();
@@ -839,10 +840,11 @@ $(document).ready(function(){
       });
       //script d'ajout de dossier
       $('#submit_dossier').click(function() {
+        var onglet_check = $('#onglet_doss_check').val();
         var nom_dossier = $('#nom_dossier').val();
         var description_dossier = $('#description_do').val();
         var id_rubrique = $('#rubrique_dossier').val();
-        $.post('controller/main/controller_dossier.php', {nom_dossier: nom_dossier, description_do: description_dossier, id_rubrique: id_rubrique}, function(data, textStatus, xhr) {
+        $.post('controller/main/controller_dossier.php', {nom_dossier: nom_dossier, description_do: description_dossier, id_rubrique: id_rubrique, onglet:onglet_check}, function(data, textStatus, xhr) {
           
           if (data=='caractere existant') {
             $('#alert_no_doss').show();

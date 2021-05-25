@@ -87,7 +87,8 @@ class Outils
 		$classe = '';
 		$groupe = 'institution';
 		$id_recup = '';
-		$typeId = 'id_admin'; 
+		$typeId = 'id_admin';
+		$onglet= '';
 		$idS = array(
 			'RT' => 1, 
 			'SG' => 2,
@@ -100,6 +101,7 @@ class Outils
 			//$method = 'set'.ucfirst($key);
 			if (array_key_exists($value, $auth))
 			{
+				$onglet= $value;
 				$retour = $auth[$value];
 				$couleur = 'background-color :#fff !important;';
 				$text ='color :#485664 !important;';
@@ -121,6 +123,7 @@ class Outils
 				if (array_key_exists($value, $idS))
 				{
 					$id_recup = $idS[$value];
+					$onglet= $value;
 					break;
 				}
 			}
@@ -134,6 +137,7 @@ class Outils
 			'groupe' =>$groupe,
 			'id_recup' =>$id_recup,
 			'typeId' => $typeId,
+			'onglet' => $onglet,
 		);
 		return $r;
 	}

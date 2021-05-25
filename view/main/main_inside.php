@@ -1,3 +1,4 @@
+<input type="hidden" id="vvvv" value="<?=$outil1->check_img($_GET)['onglet']?>" name="vvvv">
 <div class="container" id="smart_pdf">
     <div class="row">
         <div class="col-xs-12 div_close_pdf">
@@ -157,6 +158,7 @@
           <form  method="POST" class="form-horizontal connect_form" id="form_rubrique">
                 <!--Interface de connection-->
                 <div class="connect_form_div">
+                    <input type="hidden" id="onglet_check" name="onglet" value="<?=$outil1->check_img($_GET)['onglet']?>">
                     <input type="hidden" id="groupe_check" name="groupe_check" value="<?=$outil1->check_img($_GET)['groupe']?>">
                     <input type="hidden" id="groupe_rubrique_check" name="<?=$outil1->check_img($_GET)['typeId']?>" value="<?=$outil1->check_img($_GET)['id_recup']?>">
                     <div class="col-xs-12 text-danger text-right" id="alert_no_ru">

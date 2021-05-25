@@ -6,8 +6,9 @@ include_once '../../setting.php';
 if (isset($_POST)) {
     $format_post = new FormatForm;
     $donnees = $format_post->getForm($_POST);
-    if(!empty($donnees) AND array_key_exists('nom_rubrique', $donnees) AND array_key_exists('description_ru', $donnees)AND array_key_exists('id', $donnees)AND array_key_exists('groupe', $donnees)){
+    if(!empty($donnees) AND array_key_exists('nom_rubrique', $donnees) AND array_key_exists('description_ru', $donnees) AND array_key_exists('id', $donnees) AND array_key_exists('groupe', $donnees) AND array_key_exists('onglet', $donnees)){
 
+        $onglet = $donnees['onglet'];
         $id_check_recup = (int)$donnees['id'];
         $nom_rubrique = lcfirst($donnees['nom_rubrique']);
         $description_rubrique =$donnees['description_ru'];
@@ -33,7 +34,7 @@ if (isset($_POST)) {
             $rubriqueMan = new RubriquesManager($db);
             $rubrique = new Rubriques($donnees_rubrique);
             //on crée un fichier
-            $chemin = '../../fichiers/'.$nom_rubrique;
+            $chemin = '../../fichiers/'.$onglet.'/'.$nom_rubrique;
             if (!file_exists($chemin)) {
                 //on ajoute la nouvelle rubrique
                 if ($rubriqueMan->add($rubrique)==false) {

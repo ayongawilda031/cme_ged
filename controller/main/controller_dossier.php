@@ -7,7 +7,9 @@ if (isset($_POST)) {
     $format_post = new FormatForm;
     $donnees = $format_post->getForm($_POST);
     //echo json_encode($donnees);
-    if(!empty($donnees) AND array_key_exists('nom_dossier', $donnees) AND array_key_exists('description_do', $donnees) AND array_key_exists('id_rubrique', $donnees)){
+    if(!empty($donnees) AND array_key_exists('nom_dossier', $donnees) AND array_key_exists('description_do', $donnees) AND array_key_exists('id_rubrique', $donnees) AND array_key_exists('onglet', $donnees)){
+
+        $onglet = $donnees['onglet'];
         $nom_dossier = lcfirst($donnees['nom_dossier']);
         $description_dossier = $donnees['description_do'];
         $date_dossier = date('Y-m-d H:m:s');
@@ -22,7 +24,7 @@ if (isset($_POST)) {
         $rubrique = $rubriqueMan->get($id_rubrique);
         $nom_rubrique = $rubrique->nom_rubrique();
         //on crée un fichier
-        $chemin = '../../fichiers/'.$nom_rubrique.'/'.$nom_dossier;
+        $chemin = '../../fichiers/'.$onglet.'/'.$nom_rubrique.'/'.$nom_dossier;
         if (!file_exists($chemin)) {
             //on extensie l'objet manager du dossier
             $dossierMan = new DossiersManager($db);
