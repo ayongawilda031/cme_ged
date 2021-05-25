@@ -11,10 +11,12 @@ class RubriquesManager
 	public function add(Rubriques $rubrique)
 	{
 		// Préparation de la requête d'insertion.
-		$q = $this->_db->prepare('INSERT INTO rubriques SET id_rubrique = :id_rubrique, nom_rubrique =:nom_rubrique');
+		$q = $this->_db->prepare('INSERT INTO rubriques SET id_rubrique = :id_rubrique, nom_rubrique =:nom_rubrique, id_admin=:id_admin, id_etab=:id_etab');
 		// Assignation des valeurs pour id_rubrique, nom_rubrique, prenom_rubrique
 		$q->bindValue(':id_rubrique', $rubrique->id_rubrique(), PDO::PARAM_INT);
 		$q->bindValue(':nom_rubrique', $rubrique->nom_rubrique());
+		$q->bindValue(':id_admin', $rubrique->id_admin(), PDO::PARAM_INT);
+		$q->bindValue(':id_etab', $rubrique->id_etab(), PDO::PARAM_INT);
 		// Exécution de la requête.
 		$q->execute();
 	}
@@ -52,10 +54,12 @@ class RubriquesManager
 	public function update(Rubriques $rubrique)
 	{
 		// Prépare une requête de type UPDATE.
-		$q = $this->_db->prepare('UPDATE rubriques SET nom_rubrique =:nom_rubrique WHERE id_rubrique = :id_rubrique');
+		$q = $this->_db->prepare('UPDATE rubriques SET nom_rubrique =:nom_rubrique WHERE id_rubrique = :id_rubrique, id_admin=:id_admin, id_etab=:id_etab');
 		// Assignation des valeurs à la requête.
 		$q->bindValue(':id_rubrique', $rubrique->id_rubrique(), PDO::PARAM_INT);
 		$q->bindValue(':nom_rubrique', $rubrique->nom_rubrique());
+		$q->bindValue(':id_admin', $rubrique->id_admin(), PDO::PARAM_INT);
+		$q->bindValue(':id_etab', $rubrique->id_etab(), PDO::PARAM_INT);
 		// Exécution de la requête.
 		$q->execute();
 	}
