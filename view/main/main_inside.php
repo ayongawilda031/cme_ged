@@ -151,13 +151,14 @@
             <h1 id="h1_rub"><span class="glyphicon glyphicon-arrow-left text-danger retour_menu"></span>Ajouter une <span class="hidden-xs">nouvelle </span>rubrique</h1>
             <p class="text-justify">
                 Bonjour <?=$_SESSION['nom_personne']?>, sur cette interface vous pouvez ajouter un nouvelle rubrique :
-                <?=$outil1->check_img($_GET)['groupe'].' +'.$outil1->check_img($_GET)['typeId'].' ='.$outil1->check_img($_GET)['id_recup']?>
             </p>
         </div>
         <div class="col-xs-12">
           <form  method="POST" class="form-horizontal connect_form" id="form_rubrique">
                 <!--Interface de connection-->
                 <div class="connect_form_div">
+                    <input type="hidden" id="groupe_check" name="groupe_check" value="<?=$outil1->check_img($_GET)['groupe']?>">
+                    <input type="hidden" id="groupe_rubrique_check" name="<?=$outil1->check_img($_GET)['typeId']?>" value="<?=$outil1->check_img($_GET)['id_recup']?>">
                     <div class="col-xs-12 text-danger text-right" id="alert_no_ru">
                         <span id="sms_alert_no_ru">les caractères alphanumériques ne sont pas utilisés</span>
                         <span class="glyphicon glyphicon-remove" id="close_alert_no_ru"></span>

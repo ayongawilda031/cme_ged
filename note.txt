@@ -1,0 +1,1 @@
+<?=$outil1->check_img($_GET)['groupe'].' +'.$outil1->check_img($_GET)['typeId'].' ='.$outil1->check_img($_GET)['id_recup']?>

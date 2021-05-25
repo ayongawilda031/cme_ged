@@ -6,7 +6,9 @@ include_once '../../setting.php';
 if (isset($_POST)) {
     $format_post = new FormatForm;
     $donnees = $format_post->getForm($_POST);
-    if(!empty($donnees) AND array_key_exists('nom_rubrique', $donnees) AND array_key_exists('description_ru', $donnees)){
+    if(!empty($donnees) AND array_key_exists('nom_rubrique', $donnees) AND array_key_exists('description_ru', $donnees)AND array_key_exists('id', $donnees)AND array_key_exists('groupe', $donnees)){
+
+        $id_check_recup = (int)$donnees['id'];
         $nom_rubrique = lcfirst($donnees['nom_rubrique']);
         $description_rubrique =$donnees['description_ru'];
         $id_personne = $_SESSION['id_personne'];
@@ -17,7 +19,17 @@ if (isset($_POST)) {
             echo json_encode($char_excluTest);
         }
         else{
-            $donnees_rubrique = array('id_rubrique' => '', 'nom_rubrique' => $nom_rubrique);
+            //on teste la valeur du groupe pour défnir la nommenclature du nom de l'identifiant de l'institution
+            $groupe_check = $donnees['groupe'];
+            if ($groupe_check=='institution') {
+                $donnees_rubrique = array('id_rubrique' => '', 'nom_rubrique' => $nom_rubrique, 'id_admin'=>$id_check_recup);
+            }
+            else if ($groupe_check=='etablissement') {
+                $donnees_rubrique = array('id_rubrique' => '', 'nom_rubrique' => $nom_rubrique, 'id_etab'=>$id_check_recup);
+            }
+            else $donnees_rubrique = array('id_rubrique' => '', 'nom_rubrique' => $nom_rubrique);
+
+            //Fin test 
             $rubriqueMan = new RubriquesManager($db);
             $rubrique = new Rubriques($donnees_rubrique);
             //on crée un fichier
