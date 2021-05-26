@@ -55,8 +55,8 @@ class RubriquesManager
 	{
 		// Retourne la liste de toutes les rubrique.
 		if ($id_admin!=null) {
-			$id_amdin = (int)$id_amdin;
-			$q = $this->_db->query('SELECT * FROM rubriques WHERE id_admin = '.$id_amdin.' ORDER BY id_rubrique');
+			$id_admin = (int)$id_admin;
+			$q = $this->_db->query('SELECT * FROM rubriques WHERE id_admin = '.$id_admin.' ORDER BY id_rubrique');
 		}
 		elseif ($id_etab!=null) {
 			$id_etab = (int)$id_etab;

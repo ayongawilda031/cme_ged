@@ -1,8 +1,24 @@
 <?php 
 include_once '../../../setting.php';
+include_once '../../../controller/Outils.class.php';
+$outil1 = new Outils($_GET);
 $rubrique = new RubriquesManager($db);
 $dossier = new DossiersManager($db);
-$rubrique_list = $rubrique->getList();
+
+
+$type_inst = $outil1->check_img($_GET)['groupe'];
+$id_inst = $outil1->check_img($_GET)['id_recup'];
+
+if ($type_inst == 'institution') {
+    $rubrique_list = $rubrique->getListById($id_inst, null);
+}
+else if ($type_inst == 'etablissement') {
+    $rubrique_list = $rubrique->getListById(null, $id_inst);
+}
+else{
+    $rubrique_list = $rubrique->getList();
+}
+
 //var_dump($rubrique_list);
 if (!empty($rubrique_list)){
 
@@ -13,6 +29,7 @@ if (!empty($rubrique_list)){
     <div class="connect_form_div" id="no_doss_div">
         <div class="form-group col_inst_orDiv">
             <label for="rubrique_list" class="col-sm-2 control-label">Rubrique</label>
+            <input type="hidden" name="section" value="<?=$outil1->check_img($_GET)['onglet']?>">
             
             <div class="col-xs-12 col-sm-10">
                 <select id="rubrique_list" name="nom_rubrique_list" class="form-control control_border">

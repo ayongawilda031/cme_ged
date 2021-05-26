@@ -5,7 +5,7 @@ $outil1 = new Outils($_GET);
 $rubrique = new RubriquesManager($db);
 
 $type_inst = $outil1->check_img($_GET)['groupe'];
-$id_inst = $outil1->check_img($_GET)['onglet'];
+$id_inst = $outil1->check_img($_GET)['id_recup'];
 
 if ($type_inst == 'institution') {
     $rubrique_list = $rubrique->getListById($id_inst, null);

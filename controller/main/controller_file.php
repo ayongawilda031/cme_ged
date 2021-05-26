@@ -1,19 +1,22 @@
 <?php
 session_start();
 include_once '../../setting.php';
+include_once '../Outils.class.php';
+$outil1 = new Outils($_POST);
 $format_post = new FormatForm;
 $donnees = $format_post->getForm($_POST);
 $donnees1 = $format_post->getForm($_FILES);
 //var_dump($_POST,$donnees,$_FILES);
 
 if (isset($_POST['submit_connect'], $_FILES) AND !empty($_FILES) AND !empty($donnees)) {
-    if (array_key_exists('nom_rubrique_list', $donnees) AND array_key_exists('nom_dossier_list', $donnees) AND array_key_exists('nom_doc', $donnees) AND array_key_exists('nom_desc', $donnees) AND ($_FILES['fichier']['error']==0 OR $_FILES['fichier']['error']==1)) {
+    if (array_key_exists('nom_rubrique_list', $donnees) AND array_key_exists('nom_dossier_list', $donnees) AND array_key_exists('nom_doc', $donnees) AND array_key_exists('nom_desc', $donnees) AND array_key_exists('section', $donnees) AND ($_FILES['fichier']['error']==0 OR $_FILES['fichier']['error']==1)) {
         //on definit une fonction permettant de formater le nom du document
         function good_name($chaine){
             $espace = array(' ','\'','"',';','$','~','é','è','à','ê','ù',',');
             $tiret = array('','-','-','-','-','-','e','e','a','e','u','');
             return str_replace($espace, $tiret, $chaine);
         }
+        $section = $donnees['section'];
         $titre_doc = good_name($donnees['nom_doc']);
         $nom_desc = $donnees['nom_desc'];
         $id_dossier = (int)$donnees['nom_dossier_list'];
@@ -25,7 +28,7 @@ if (isset($_POST['submit_connect'], $_FILES) AND !empty($_FILES) AND !empty($don
         $nom_rubrique = $rubrique->nom_rubrique();
         $dossier = $dossierMan->get($id_dossier);
         $nom_dossier = $dossier->nom_dossier();
-        $chemin = '../../fichiers/'.$nom_rubrique.'/'.$nom_dossier;
+        $chemin = '../../fichiers/'.$section.'/'.$nom_rubrique.'/'.$nom_dossier;
         if (file_exists($chemin)) {
             //decomposition du nom du fichier
             function file_name($file) 
@@ -35,7 +38,7 @@ if (isset($_POST['submit_connect'], $_FILES) AND !empty($_FILES) AND !empty($don
                 // donne une cle aux composants 
                 $composants = array(
                        "name"    =>    $elements[0],
-                       "extension"    =>    $elements[1]
+                       "extension"    =>    end($elements)
                     );
 
                 return $composants;
@@ -116,7 +119,7 @@ if (isset($_POST['submit_connect'], $_FILES) AND !empty($_FILES) AND !empty($don
                     $sms="ce document est deja existant";
                     $_SESSION['sms']=$sms;
                     $_SESSION['color']='text-danger';
-                    header("location: ../../index.php");
+                    header("location: ../../index.php?page=service&section=$section");
                     /*if ($document->id_genre()==8) {
                         header("location: ../../index.php?page=compte&option=infos_perso&consult=cv&statut=add");
                     }
@@ -129,7 +132,7 @@ if (isset($_POST['submit_connect'], $_FILES) AND !empty($_FILES) AND !empty($don
                     $_SESSION['sms']=$sms;
                     $_SESSION['color']='text-success';
                     $add_document = $manage_doc->add($document);
-                    header("location: ../../index.php");
+                    header("location: ../../index.php?page=service&section=$section");
                     /*if ($document->id_genre()==8) {
                         header("location: ../../index.php?page=compte&option=infos_perso&consult=cv&statut=existe");
                     }
@@ -143,7 +146,7 @@ if (isset($_POST['submit_connect'], $_FILES) AND !empty($_FILES) AND !empty($don
                     $sms="La taille du fichier doit etre inferieur a 2Mo";
                     $_SESSION['sms']=$sms;
                     $_SESSION['color']='text-danger';
-                    header("location: ../../index.php");
+                    header("location: ../../index.php?page=service&section=$section");
                     /*if (isset($_GET['ID']) AND $_GET['ID']==sha1(8)) {
                         header("location: ../../index.php?page=compte&option=infos_perso&consult=cv&statut=full");
                     }
@@ -159,7 +162,7 @@ if (isset($_POST['submit_connect'], $_FILES) AND !empty($_FILES) AND !empty($don
             $sms="Erreur: le chemin du fichier est introuvable!";
             $_SESSION['sms']=$sms;
             $_SESSION['color']='text-danger';
-            header("location: ../../index.php");
+            header("location: ../../index.php?page=service&section=$section");
 
         }
     }
@@ -168,7 +171,7 @@ if (isset($_POST['submit_connect'], $_FILES) AND !empty($_FILES) AND !empty($don
         $_SESSION['sms']=$sms;
         $_SESSION['color']='text-danger';
         //var_dump($_FILES);
-        header("location: ../../index.php");
+        header("location: ../../index.php?page=service&section=$section");
         /*if (isset($_GET['ID']) AND $_GET['ID']==sha1(8)) {
             header("location: ../../index.php?page=compte&option=infos_perso&consult=cv&statut=existe");
         }
@@ -178,6 +181,6 @@ if (isset($_POST['submit_connect'], $_FILES) AND !empty($_FILES) AND !empty($don
     }
 }
 else{
-    header("location: ../../index.php?statut=file_add");
+    header("location: ../../index.php?page=service&section=$section&statut=file_add");
 }/**/
 ?>

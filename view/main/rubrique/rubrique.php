@@ -1,8 +1,23 @@
 <?php 
 include_once '../../../setting.php';
+include_once '../../../controller/Outils.class.php';
+$outil1 = new Outils($_GET);
 $rubrique = new RubriquesManager($db);
 $dossier = new DossiersManager($db);
 $document = new DocumentsManager($db);
+$type_inst = $outil1->check_img($_GET)['groupe'];
+$id_inst = $outil1->check_img($_GET)['id_recup'];
+if ($type_inst == 'institution') {
+    $rubrique_list = $rubrique->getListById($id_inst, null);
+}
+else if ($type_inst == 'etablissement') {
+    $rubrique_list = $rubrique->getListById(null, $id_inst);
+}
+else{
+    $rubrique_list = $rubrique->getList();
+} 
+
+//var_dump($_GET, $id_inst, $type_inst, $rubrique_list);
 ?>
 <!-- Liste des rubriques -->
 <div class="panel-heading explo_rub_liT">Liste de rubriques</div>
@@ -20,10 +35,10 @@ $document = new DocumentsManager($db);
         <span>Plus</span>
     </li>
     <?php
-    $rubriqueList = $rubrique->getList();
-    if (!empty($rubriqueList)) {
+    //$rubrique_list = $rubrique->getList();
+    if (!empty($rubrique_list)) {
         $i=1;
-        foreach ($rubriqueList as $row) {
+        foreach ($rubrique_list as $row) {
             $id_rubrique = $row->id_rubrique();
             $dossier_use = $dossier->getListRub($id_rubrique);
             $total = 0;

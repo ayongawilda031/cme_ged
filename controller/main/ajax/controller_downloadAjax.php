@@ -16,17 +16,21 @@
 	    //on definit les clé de sortie
 
 	    $comp_out = array(
-	           "dir"    =>    $comp[0],
-	           "rubrique"    =>    $comp[1],
-	           "dossier"	=>	$comp[2]
+				"dir" => $comp[0],
+	           "section"    =>    $comp[1],
+	           "rubrique"    =>    $comp[2],
+	           "dossier"	=>	$comp[3]
 	        );
 	    return $comp_out;
 	}
 	//os teste si l'id recupéré dans l'URL existe 
-	if (isset($_POST['id_document'])) {
+	if (isset($_POST['id_document'], $_POST['section'])) {
 		$id=(int)$_POST['id_document'];
+		$section = htmlspecialchars(trim($_POST['section']));
 		//on extencie l'objet pdo
 		include_once '../../../setting.php';
+		include_once '../../Outils.class.php';
+		$outil1 = new Outils($_POST);
 		// on extencie l'objet manager
 		$managerDoc = new DocumentsManager($db);
 		$get_id=$managerDoc->get($id);
@@ -39,6 +43,7 @@
 			$tab = [
 				'current_pdf'=>$nom_doc,
 				'dir'=>$chemin_doc['dir'],
+				'section'=>$chemin_doc['section'],
 				'rubrique'=>$chemin_doc['rubrique'],
 				'dossier'=>$chemin_doc['dossier']
 			];

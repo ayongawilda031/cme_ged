@@ -1,5 +1,4 @@
 <?php
-
 class AdministrationsManager
 {
 	private $_db;

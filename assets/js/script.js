@@ -311,7 +311,8 @@ $(document).ready(function(){
       $('.retour_menu').fadeIn(3000);
     });
     //on charge la liste des rubriques
-    $('#explore_rub').load('view/main/rubrique/rubrique.php', function(){
+    var vvvv = $('#vvvv').val();
+    $('#explore_rub').load('view/main/rubrique/rubrique.php?section='+vvvv+'', function(){
       //algorithme de recheche de rubrique
       $('#recherche').addClass('recherche_rub').removeClass('recherche_doss').removeClass('recherche_doc');
       $('.recherche_rub').keyup(function() {
@@ -611,12 +612,12 @@ $(document).ready(function(){
                   $('#viewpdf').html('');
                   $('#smart_pdf').fadeOut();
                 });
-                $.post('controller/main/ajax/controller_downloadAjax.php', {id_document: id_doc}, function(data, textStatus, xhr) {
+                $.post('controller/main/ajax/controller_downloadAjax.php', {id_document: id_doc, section:vvvv}, function(data, textStatus, xhr) {
                   $('#show_script').load('view/main/rubrique/script_pdf.php',{
                   view: "pdf"} ,
                     function(){
                     //console.log(data);
-                    PDFObject.embed(data.dir+'/'+data.rubrique+'/'+data.dossier+'/'+data.current_pdf, viewer);
+                    PDFObject.embed(data.dir+'/'+data.section+'/'+data.rubrique+'/'+data.dossier+'/'+data.current_pdf, viewer);
                   });
                 },"json");
               });
@@ -633,8 +634,9 @@ $(document).ready(function(){
   });
   //interface d'ajout de nouveau document
   $('#span1, #span1_2').click(function() {
+    var vvvv = $('#vvvv').val();
     //on charge l'interface d'ajout de document
-    $('#rubrique_div').load('view/main/document/document.php', function(){
+    $('#rubrique_div').load('view/main/document/document.php?section='+vvvv+'', function(){
       //script de basculement vers l'interface d'ajout de rubrique
       $('#span3_3, #span3_4').click(function() {
         //$('#span3_4').remove();
@@ -647,8 +649,9 @@ $(document).ready(function(){
       });
       //script de basculement vers l'interface d'ajout de dossier
       $('#span4_doss').click(function() {
+        var vvvv = $('#vvvv').val();
         //on charge l'interface d'ajout de document
-        $('#dossier_div').load('view/main/dossier/dossier.php', function(){
+        $('#dossier_div').load('view/main/dossier/dossier.php?section='+vvvv+'', function(){
           //script de basculement vers l'interface d'ajout de rubrique      
           $('#span3_32, #span3_42').click(function() {
             ////$('#span3_4').remove();
