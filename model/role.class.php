@@ -2,7 +2,7 @@
 /**
  * classe des roles
  */
-class Roles
+class Role
 {	
 	private $_id_dirig;
 	private $_id_personne;

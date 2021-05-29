@@ -1,4 +1,5 @@
 $(document).ready(function(){
+  var vvvv = $('#vvvv').val();
   //script de la page d'accueil
   $('#goToConnect, #navLinkConnect, #span_gly2').click(function() {
     $('#footer').show().css({
@@ -99,7 +100,7 @@ $(document).ready(function(){
       $('.retour_menu').fadeIn(3000);
     });
     //on charge le fichier qui contient le tableau et le formulaire des employers
-    $('#check_emp').load('view/main/employer/employer.php',{
+    $('#check_emp').load('view/main/employer/employer.php?section='+vvvv+'',{
     fonction_personne: fonction} ,
       function(){
         /*script pour cacher ou afficher le personnel*/
@@ -112,18 +113,18 @@ $(document).ready(function(){
             $('#submit_addEmp').click(function() {
               var nom_emp = $('#nom_personne').val();
               var prenom_emp = $('#prenom_personne').val();
-              var fonction_emp = $('#fonction_personne').val();
+              var id_dirig = $('#fonction_personne').val();
               var num_emp = $('#tel_personne').val();
               var pseudo_emp = $('#pseudo_personne').val();
               var pass_emp = $('#password_personne').val();
               var passRepeat_emp = $('#password_repeat').val();
-              if (nom_emp!='' && prenom_emp!='' && fonction_emp!='Selectionner une fonction' && num_emp!='' && num_emp>0 && pseudo_emp!='' && pass_emp!='' && passRepeat_emp!='') {
+              if (nom_emp!='' && prenom_emp!='' && id_dirig!='Selectionner une fonction' && num_emp!='' && num_emp>0 && pseudo_emp!='' && pass_emp!='' && passRepeat_emp!='') {
                 $('.form-control').removeClass('has_error').next('.password_erreur, .other_erreur').text('');
                 if (pass_emp===passRepeat_emp){
                   $('.password_erreur').text('');
                   $('#password_personne,#password_repeat').removeClass('has_error');
                   //alert(nom_emp+' '+prenom_emp+' '+fonction_emp+' '+num_emp+' '+mail_emp+' '+pseudo_emp+' '+pass_emp+' '+passRepeat_emp);
-                  $.post('controller/main/ajax/controller_addEmp.php', {nom_personne: nom_emp,prenom_personne: prenom_emp,fonction_personne: fonction_emp,tel_personne: num_emp,pseudo_personne: pseudo_emp,password_personne: passRepeat_emp}, function(data, textStatus, xhr) {
+                  $.post('controller/main/ajax/controller_addEmp.php', {nom_personne: nom_emp,prenom_personne: prenom_emp,id_dirig: id_dirig,tel_personne: num_emp,pseudo_personne: pseudo_emp,password_personne: passRepeat_emp}, function(data, textStatus, xhr) {
                     if (data==='Le mot de passe doit contenir au moins 8 caracteres'){
                       $('.password_erreur').text('Les mots de passe doivent contenir au moins 8 caractères');
                       $('#password_personne,#password_repeat').addClass('has_error');
@@ -311,7 +312,6 @@ $(document).ready(function(){
       $('.retour_menu').fadeIn(3000);
     });
     //on charge la liste des rubriques
-    var vvvv = $('#vvvv').val();
     $('#explore_rub').load('view/main/rubrique/rubrique.php?section='+vvvv+'', function(){
       //algorithme de recheche de rubrique
       $('#recherche').addClass('recherche_rub').removeClass('recherche_doss').removeClass('recherche_doc');

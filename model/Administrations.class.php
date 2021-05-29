@@ -5,6 +5,7 @@
 class administrations
 {	private $_id_admin;
 	private $_nom_admin;
+	private $_sub_admin;
 	public function __construct(array $donnees)
 	{
 		foreach ($donnees as $key => $value)
@@ -25,6 +26,10 @@ class administrations
 	{
 		return $this->_nom_admin;
 	}
+	public function sub_admin()
+	{
+		return $this->_sub_admin;
+	}
 	//definition des setters
 
 	public function setId_admin($id_admin)
@@ -44,6 +49,15 @@ class administrations
 		if (is_string($nom_admin))
 		{
 			$this->_nom_admin = $nom_admin;
+		}
+	}
+
+	public function setSub_admin($sub_admin)
+	{
+		// On vérifie qu'il s'agit bien d'une chaîne de caractères.
+		if (is_string($sub_admin))
+		{
+			$this->_sub_admin = $sub_admin;
 		}
 	}
 }

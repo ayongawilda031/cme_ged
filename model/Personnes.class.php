@@ -6,7 +6,6 @@ class Personnes
 {	private $_id_personne;
 	private $_nom_personne;
 	private $_prenom_personne;
-	private $_fonction_personne;
 	private $_pseudo_personne;
 	private $_tel_personne;
 	private $_password_personne;
@@ -33,9 +32,6 @@ class Personnes
 	public function prenom_personne()
 	{
 		return $this->_prenom_personne;
-	}
-	public function fonction_personne(){
-		return $this->_fonction_personne;
 	}
 	public function tel_personne(){
 		return $this->_tel_personne;
@@ -74,14 +70,6 @@ class Personnes
 		if (is_string($prenom_personne))
 		{
 			$this->_prenom_personne = $prenom_personne;
-		}
-	}
-	public function setFonction_personne($fonction_personne)
-	{
-		// On vérifie qu'il s'agit bien d'une chaîne de caractères.
-		if (is_string($fonction_personne))
-		{
-			$this->_fonction_personne = $fonction_personne;
 		}
 	}
 	public function setTel_personne($tel_personne)

@@ -40,23 +40,62 @@ else if (array_key_exists('submit_connect', $donnees) AND array_key_exists('mail
                 //var_dump($personnes);
                 //on recupère les informations de la personne
                 $id_personne = $personnes->id_personne();
-                $nom_personne = $personnes->nom_personne();
-                $prenom_personne = $personnes->prenom_personne();
-                $fonction_personne = $personnes->fonction_personne();
-                $tel_personne = $personnes->tel_personne();
-                $pseudo_personne = $personnes->pseudo_personne();
-                $password_personne = $personnes->password_personne();
-                //echo $id_personne."<br>";
                 //on demarre la session
                 session_start();
+                $roleMan = new RoleManager($db);
+                $role=$roleMan->getPers($id_personne);
+                if ($role!='vide') {
+                    $id_dirig = $role->id_dirig();
+                    $dirigMan = new DirigeantsManager($db);
+                    $dirigeant = $dirigMan->get($id_dirig);
+                    $_SESSION['fonction_personne']=$dirigeant->fonction_dirig();
+                    //on teste l'institution à ouvrir
+                    $id_admin = $dirigeant->id_admin();
+                    $id_etab = $dirigeant->id_etab();
+                    if (is_null($id_admin)) {
+                        $_SESSION['institution'] = 'etablissements';
+                        $_SESSION['id_inst'] = $id_etab;
+                        //on recupère le nom de l'établissement
+                        $etab = new EtablissementsManager($db);
+                        $instiRecup = $etab->get($_SESSION['id_inst']);
+                        $_SESSION['nom_inst']= $instiRecup->sub_etab();
+                    }
+                    else if (is_null($id_dep)) {
+                        $_SESSION['institution'] = 'administrations';
+                        $_SESSION['id_inst'] = $id_admin;
+                        //on recupère le nom de l'administration
+                        $admin = new AdministrationsManager($db);
+                        $instiRecup = $admin->get($_SESSION['id_inst']);
+                        $_SESSION['nom_inst']= $instiRecup->sub_admin();
+
+                    }
+                    else {
+                        $_SESSION['institution'] = 'inexistant';
+                        $_SESSION['id_inst'] = null;
+                        $_SESSION['nom_inst']= null;
+                    }
+                }
+                else{
+                    if ($id_personne==1) {
+                        $_SESSION['fonction_personne']='superUser';
+                        $_SESSION['institution'] = 'tout';
+                        $_SESSION['id_inst'] = 'done';
+                        $_SESSION['nom_inst']= 'all';
+                    }
+                    else{
+                        $_SESSION['fonction_personne']='exclu';
+                        $_SESSION['institution'] = 'inexistant';
+                        $_SESSION['id_inst'] = null;
+                        $_SESSION['nom_inst']= null;
+                    }
+                }
                 //on definit les variables de session
                 $_SESSION['id_personne']=$id_personne;
-                $_SESSION['nom_personne']=$nom_personne;
-                $_SESSION['prenom_personne']=$prenom_personne;
-                $_SESSION['fonction_personne']=$fonction_personne;
-                $_SESSION['tel_personne']=$tel_personne;
-                $_SESSION['pseudo_personne']=$pseudo_personne;
-                $_SESSION['password_personne']=$password_personne;
+                $_SESSION['nom_personne']=$personnes->nom_personne();
+                $_SESSION['prenom_personne']=$personnes->prenom_personne();
+                $_SESSION['tel_personne']=$personnes->tel_personne();
+                $_SESSION['pseudo_personne']=$personnes->pseudo_personne();
+                //$_SESSION['password_personne']=$password_personne;
                 //var_dump($_SESSION);
                 $_SESSION['color']='text-success';
                 $_SESSION['gly']='Connexion etablie';

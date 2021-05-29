@@ -1,7 +1,36 @@
 <?php
-include_once '../../../setting.php';
-$personne = new PersonnesManager($db);
-$personne_list = $personne->getList(); 
+  include_once '../../../setting.php';
+  include_once '../../../controller/Outils.class.php';
+  $outil1 = new Outils($_GET);
+  $personne = new PersonnesManager($db);
+  $dirigman = new DirigeantsManager($db);
+  $roleMan = new RoleManager($db);
+  $typeID = $outil1->check_img($_GET)['typeId'];
+  $id_inst = (int)$outil1->check_img($_GET)['id_recup'];
+  $groupe = $outil1->check_img($_GET)['onglet'];
+
+  $personne_list = $personne->getList();
+  //on recupère la liste des statut
+  if ($typeID=='id_etab') {
+    $dirig_list = $dirigman->getListById_etab($id_inst);
+  }
+  elseif ($typeID=='id_admin') {
+    $dirig_list = $dirigman->getListById_admin($id_inst);
+  }
+  //on teste s'il ya une fonction non attribueée
+  $test = false;
+  foreach ($dirig_list as $row) {
+    $id_dirig = $row->id_dirig();
+    //on recupère la ligne de la table role correspondant à l'id_dirig
+    $role1=$roleMan->get($id_dirig);
+    //var_dump($role1);
+    if ($role1!='vide') {
+      $test = true;
+    }
+    else $test = false;
+  } 
+  //var_dump($id_inst, $groupe);
+  //on teste s'il ya au moins une fonction de libre
 ?>
 <div class="bg-info alert_show" style="border-radius: 4px;margin-bottom: 15px; padding: 15px;">
   <span>Voulez-vous ajouter un employer?</span>
@@ -10,8 +39,9 @@ $personne_list = $personne->getList();
 </div>
 <hr>
 <div id="aj_emp">
+  <?php if ($test == false) {?>
   <form method="POST" class="form-horizontal" id="emp_formul">
-    <!--Interface de connection-->
+    <!--Interface d'ajout d'employés'-->
     <div id="connect_divGes">
       <h1 class="text_white_shadow">Ajouter un employer</h1>
       <div class="form-group">
@@ -30,11 +60,18 @@ $personne_list = $personne->getList();
           <div class="col-sm-12">
               <select id="fonction_personne" name="fonction_personne" class="form-control">
                   <option selected autofocus>Selectionner une fonction</option>
-                  <option>Secrétaire</option>
-                  <option>Manager</option>
-                  <option>Comptable</option>
-                  <option>Manager General</option>
-                  <option>DRH</option>
+                  <?php
+                  foreach ($dirig_list as $row) {
+                    $id_dirig = $row->id_dirig();
+                    //on recupère la ligne de la table role correspondant à l'id_dirig
+                    $role1=$roleMan->get($id_dirig);
+                    var_dump($role1);
+                    if ($role1=='vide') {
+                      ?>
+                      <option value="<?=$row->id_dirig()?>"><?=$row->fonction_dirig()?></option>
+                      <?php 
+                    }
+                  } ?>
               </select>
               <label class="text-danger other_erreur"></label>
           </div>
@@ -70,6 +107,9 @@ $personne_list = $personne->getList();
       </div>
     </div>
   </form>
+  <?php }else{ ?>
+    <h2 class="text-danger">Aucun poste n'est disponible. Vous ne pouvez pas ajouter un nouvel employé!</h2>
+  <?php } ?>
 </div>
 <hr>
 <div class="panel panel-info hide_pan">
@@ -78,13 +118,16 @@ $personne_list = $personne->getList();
   <!-- Table -->
   <table class="table">
     <thead>
-      <tr class="text-muted tr_back">
+      <tr class="text-info tr_back">
         <th scope="col" class="hidden-xs">#</th>
         <th scope="col">Nom</th>
         <th scope="col">Prenom</th>
         <th scope="col">Pseudo</th>
         <th scope="col">Fonction</th>
+        <th scope="col">Grade</th>
+        <th scope="col">Droit</th>
         <th scope="col">Tel</th>
+        <th>Action</th>
       </tr>
     </thead>
     <tbody>
@@ -92,19 +135,34 @@ $personne_list = $personne->getList();
       //var_dump($doc_list_article);
       $i_art =0;
       $sms_art = 'Aucun employé n\'a été ajouté';
-      foreach ($personne_list as $row) {
-        $id_personne = $row->id_personne();
-        if (isset($id_personne)) {
+      //var_dump($dirig_list, $id_inst);
+      foreach ($dirig_list as $row) {
+        $id_dirig = $row->id_dirig();
+        $fonction_dirig = $row->fonction_dirig();
+        $droit_dirig = $row->droit_dirig();
+        $grade_dirig = $row->grade_dirig();
+        //on recupère la ligne de la table role correspondant à l'id_dirig
+        $role=$roleMan->get($id_dirig);
+        if ($role!='vide') {
+        
+          $id_personne=$role->id_personne();
+          $personne_current = $personne->get($id_personne);
           $i_art+=1;
           $sms_art = ''; 
        ?>
       <tr class="text-muted">
         <th scope="row" class="hidden-xs"><?=$i_art?></th>
-        <th><?=$row->nom_personne()?></th>
-        <th><?=$row->prenom_personne()?></th>
-        <th><?=$row->pseudo_personne()?></th>
-        <th><?=$row->fonction_personne()?></th>
-        <th><?=$row->tel_personne()?></th>
+        <th><?=$personne_current->nom_personne()?></th>
+        <th><?=$personne_current->prenom_personne()?></th>
+        <th><?=$personne_current->pseudo_personne()?></th>
+        <th><?=$fonction_dirig?></th>
+        <th><?=$grade_dirig?></th>
+        <th><?=$droit_dirig?></th>
+        <th><?=$personne_current->tel_personne()?></th>
+        <th>
+          <input type="checkbox" name="statut" id="rdStatut">
+          désactivé
+        </th>
       </tr>
       <?php 
           }

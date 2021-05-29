@@ -65,10 +65,13 @@ class Outils
 				$r = $auth[$value];
 				break;
 			}
+			else {
+				$r='error404';
+			}
 		}
 		return $r;
 	}
-	public function check_img($donnee1){
+	public function check_img($donnee1, $genre_inst=null, $nom_inst=null, $id_inst=null){
 		$auth = array(
 			'ED' => 'ED.png',
 			'EPM' => 'EPM.png',
@@ -128,7 +131,6 @@ class Outils
 				}
 			}
 		} 
-		
 		$r = array(
 			'retour' => $retour,
 			'couleur' => $couleur,

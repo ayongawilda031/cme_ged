@@ -5,6 +5,7 @@
 class Etablissements
 {	private $_id_etab;
 	private $_nom_etab;
+	private $_sub_etab;
 	public function __construct(array $donnees)
 	{
 		foreach ($donnees as $key => $value)
@@ -25,6 +26,10 @@ class Etablissements
 	{
 		return $this->_nom_etab;
 	}
+	public function sub_etab()
+	{
+		return $this->_sub_etab;
+	}
 	//definition des setters
 
 	public function setId_etab($id_etab)
@@ -44,6 +49,15 @@ class Etablissements
 		if (is_string($nom_etab))
 		{
 			$this->_nom_etab = $nom_etab;
+		}
+	}
+
+	public function setSub_etab($sub_etab)
+	{
+		// On vérifie qu'il s'agit bien d'une chaîne de caractères.
+		if (is_string($sub_etab))
+		{
+			$this->_sub_etab = $sub_etab;
 		}
 	}
 }

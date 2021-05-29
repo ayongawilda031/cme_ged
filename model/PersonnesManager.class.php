@@ -11,12 +11,11 @@ class PersonnesManager
 	public function add(Personnes $personne)
 	{
 		// Préparation de la requête d'insertion.
-		$q = $this->_db->prepare('INSERT INTO personnes SET id_personne = :id_personne, nom_personne =:nom_personne, prenom_personne = :prenom_personne, fonction_personne = :fonction_personne, tel_personne = :tel_personne, pseudo_personne = :pseudo_personne, password_personne = :password_personne');
+		$q = $this->_db->prepare('INSERT INTO personnes SET id_personne = :id_personne, nom_personne =:nom_personne, prenom_personne = :prenom_personne, tel_personne = :tel_personne, pseudo_personne = :pseudo_personne, password_personne = :password_personne');
 		// Assignation des valeurs pour id_personne, nom_personne, prenom_personne
 		$q->bindValue(':id_personne', $personne->id_personne(), PDO::PARAM_INT);
 		$q->bindValue(':nom_personne', $personne->nom_personne());
 		$q->bindValue(':prenom_personne', $personne->prenom_personne());
-		$q->bindValue(':fonction_personne', $personne->fonction_personne());
 		$q->bindValue(':tel_personne', $personne->tel_personne());
 		$q->bindValue(':pseudo_personne', $personne->pseudo_personne());
 		$q->bindValue(':password_personne', $personne->password_personne());
@@ -83,12 +82,11 @@ class PersonnesManager
 	public function update(Personnes $personne)
 	{
 		// Prépare une requête de type UPDATE.
-		$q = $this->_db->prepare('UPDATE personnes SET id_personne = :id_personne, nom_personne =:nom_personne, prenom_personne = :prenom_personne, fonction_personne = :fonction_personne, tel_personne = :tel_personne, pseudo_personne = :pseudo_personne, password_personne = :password_personne WHERE id_personne = :id_personne');
+		$q = $this->_db->prepare('UPDATE personnes SET id_personne = :id_personne, nom_personne =:nom_personne, prenom_personne = :prenom_personne, tel_personne = :tel_personne, pseudo_personne = :pseudo_personne, password_personne = :password_personne WHERE id_personne = :id_personne');
 		// Assignation des valeurs à la requête.
 		$q->bindValue(':id_personne', $personne->id_personne(), PDO::PARAM_INT);
 		$q->bindValue(':nom_personne', $personne->nom_personne());
 		$q->bindValue(':prenom_personne', $personne->prenom_personne());
-		$q->bindValue(':fonction_personne', $personne->fonction_personne());
 		$q->bindValue(':tel_personne', $personne->tel_personne());
 		$q->bindValue(':pseudo_personne', $personne->pseudo_personne());
 		$q->bindValue(':password_personne', $personne->password_personne());

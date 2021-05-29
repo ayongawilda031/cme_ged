@@ -22,7 +22,7 @@ if ($_POST) {
                 $donnees_vue[$i] = array(
                     'id_message' => $id_message[$i], 
                     'id_personne' => $id_personne,
-                    'date_vue' => date('Y-m-d H:m:s')
+                    'date_vue' => date('Y-m-d H:m:s'),
                 );
                 //on teste si le message a été vu
                 $sms_exist=$vueMan->get_exist($id_personne, $id_message);

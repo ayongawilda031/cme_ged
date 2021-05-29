@@ -83,11 +83,9 @@ class Dirigeants
 	}
 	public function setGrade_dirig($grade_dirig)
 	{
-		$grade_dirig = (int) $grade_dirig;
-		// On vérifie ensuite si ce fonctionbre est bien strictement positif.
-		if ($grade_dirig > 0)
+		// On vérifie qu'il s'agit bien d'une chaîne de caractères.
+		if (is_string($grade_dirig))
 		{
-			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
 			$this->_grade_dirig = $grade_dirig;
 		}
 	}

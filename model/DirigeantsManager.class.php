@@ -20,6 +20,7 @@ class DirigeantsManager
 		$q->bindValue(':id_admin', $dirigeant->id_admin(), PDO::PARAM_INT);
 		$q->bindValue(':id_etab', $dirigeant->id_etab(), PDO::PARAM_INT);
 		$q->bindValue(':id_dep', $dirigeant->id_classe(), PDO::PARAM_INT);
+		$q->bindValue(':id_classe', $dirigeant->id_classe(), PDO::PARAM_INT);
 		
 		// Exécution de la requête.
 		$q->execute();
@@ -48,7 +49,7 @@ class DirigeantsManager
 	{
 		// Retourne la liste de toutes les Dirigeants.
 		$infos = array();
-		$q = $this->_db->prepare('SELECT * FROM dirigeants WHERE id_dep=? ORDER BY id_dirig');
+		$q = $this->_db->prepare('SELECT * FROM dirigeants WHERE id_dep=? ORDER BY id_dep');
 		$q->execute([$id_dep]);
 		while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
 		{
@@ -60,7 +61,7 @@ class DirigeantsManager
 	{
 		// Retourne la liste de toutes les Dirigeants.
 		$infos = array();
-		$q = $this->_db->prepare('SELECT * FROM dirigeants WHERE id_admin=? ORDER BY id_dirig');
+		$q = $this->_db->prepare('SELECT * FROM dirigeants WHERE id_admin=? ORDER BY id_admin');
 		$q->execute([$id_admin]);
 		while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
 		{
@@ -79,6 +80,30 @@ class DirigeantsManager
 		} 
 		return $infos;
 	}
+	public function getListById_etab($id_etab)
+	{
+		// Retourne la liste de toutes les statut.
+		$id_etab = (int)$id_etab;
+		$infos = array();
+		$q = $this->_db->query('SELECT * FROM dirigeants WHERE id_etab='.$id_etab);
+		while($donnees = $q->fetch(PDO::FETCH_ASSOC))
+		{
+			$infos[] = new Dirigeants($donnees);
+		} 
+		return $infos;
+	}
+	public function getListById_admin($id_admin)
+	{
+		// Retourne la liste de toutes les statut.
+		$id_admin = (int)$id_admin;
+		$infos = array();
+		$q = $this->_db->query('SELECT * FROM dirigeants WHERE id_admin='.$id_admin);
+		while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
+		{
+			$infos[] = new Dirigeants($donnees);
+		} 
+		return $infos;
+	}
 	public function update(Dirigeants $dirigeant)
 	{
 		// Prépare une requête de dep UPDATE.
@@ -91,6 +116,7 @@ class DirigeantsManager
 		$q->bindValue(':id_admin', $dirigeant->id_admin(), PDO::PARAM_INT);
 		$q->bindValue(':id_etab', $dirigeant->id_etab(), PDO::PARAM_INT);
 		$q->bindValue(':id_dep', $dirigeant->id_classe(), PDO::PARAM_INT);
+		$q->bindValue(':id_classe', $dirigeant->id_classe(), PDO::PARAM_INT);
 		
 		// Exécution de la requête.
 		$q->execute();

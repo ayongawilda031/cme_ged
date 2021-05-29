@@ -1,12 +1,12 @@
 <?php
-class VueManager
+class RoleManager
 {
 	private $_db;
 	public function __construct($db)
 	{
 		$this->setDb($db);
 	}
-	public function add(Vue $role)
+	public function add(Role $role)
 	{
 		// Préparation de la requête d'insertion.
 		$q = $this->_db->prepare('INSERT INTO role SET id_dirig = :id_dirig, id_personne = :id_personne, date_role = :date_role');
@@ -17,7 +17,7 @@ class VueManager
 		// Exécution de la requête.
 		$q->execute();
 	}
-	public function delete(Vue $role)
+	public function delete(Role $role)
 	{
 		// Exécute une requête de type DELETE.
 		$this->_db->exec('DELETE FROM role WHERE id_dirig = '.$role->id_dirig().' AND id_personne ='.$role->id_personne());
@@ -28,22 +28,33 @@ class VueManager
 		$id_dirig = (int) $id_dirig;
 		$q = $this->_db->query('SELECT * FROM role WHERE id_dirig = '.$id_dirig);
 		$donnees = $q->fetch(PDO::FETCH_ASSOC);
-		return new Vue($donnees);
+		if (!empty($donnees)) {
+			return new Role($donnees);
+		}
+		else{
+			return 'vide';
+		}
+		
 	}
-	public function getRub($id_personne)
+	public function getPers($id_personne)
 	{
 		// Exécute une requête de type SELECT avec une clause WHERE sur id_personne, et retourne un objet personne.
 		$id_personne = (int) $id_personne;
 		$q = $this->_db->query('SELECT * FROM role WHERE id_personne = '.$id_personne);
 		$donnees = $q->fetch(PDO::FETCH_ASSOC);
-		return new Vue($donnees);
+		if (!empty($donnees)) {
+			return new Role($donnees);
+		}
+		else{
+			return 'vide';
+		}
 	}
 	public function get_role()
 	{
 		// Exécute une requête de type SELECT avec une clause DESC sur id_dirig, et retourne un objet dirig.
 		$q = $this->_db->query('SELECT * FROM role ORDER BY id_dirig DESC');
 		$donnees = $q->fetch(PDO::FETCH_ASSOC);
-		return new Vue($donnees);
+		return new Role($donnees);
 	}
 	public function getList()
 	{
@@ -52,7 +63,7 @@ class VueManager
 		$q = $this->_db->query('SELECT * FROM role ORDER BY id_dirig');
 		while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
 		{
-			$infos[] = new Vue($donnees);
+			$infos[] = new Role($donnees);
 		} 
 		return $infos;
 	}
@@ -60,12 +71,13 @@ class VueManager
 	{
 		// Retourne la liste de toutes les dirig.
 		$infos = array();
+		$id_dirig = (int)$id_dirig;
 		$q = $this->_db->prepare('SELECT * FROM role WHERE id_dirig=:id_dirig');
 		$q->bindValue(':id_dirig', $id_dirig, PDO::PARAM_INT);
 		$q->execute();
 		while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
 		{
-			$infos[] = new Vue($donnees);
+			$infos[] = new Role($donnees);
 		} 
 		return $infos;
 	}
@@ -81,29 +93,29 @@ class VueManager
 		$q->execute();
 		$donnees = $q->fetch(PDO::FETCH_ASSOC);
 		if (!empty($donnees)) {
-			return new Vue($donnees);
+			return new Role($donnees);
 		}
 		else return 'vide';
 	}
 	public function getList_id_dirig($id_dirig)
 	{
-		// Retourne la liste de toutes les vues correspondant à id_dirig.
+		// Retourne la liste de toutes les Roles correspondant à id_dirig.
 		$infos = array();
 		$q = $this->_db->query('SELECT * FROM role WHERE id_dirig = '.$id_dirig);
 		while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
 		{
-			$infos[] = new Vue($donnees);
+			$infos[] = new Role($donnees);
 		} 
 		return $infos;
 	}
 	public function getList_id_personne($id_personne)
 	{
-		// Retourne la liste de toutes les vues correspondant à id_personne.
+		// Retourne la liste de toutes les Roles correspondant à id_personne.
 		$infos = array();
 		$q = $this->_db->query('SELECT * FROM role WHERE id_personne = '.$id_personne);
 		while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
 		{
-			$infos[] = new Vue($donnees);
+			$infos[] = new Role($donnees);
 		} 
 		return $infos;
 	}

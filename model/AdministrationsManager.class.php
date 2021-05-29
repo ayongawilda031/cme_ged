@@ -10,10 +10,11 @@ class AdministrationsManager
 	public function add(Administrations $administration)
 	{
 		// Préparation de la requête d'insertion.
-		$q = $this->_db->prepare('INSERT INTO administrations SET id_admin = :id_admin, nom_admin =:nom_admin');
+		$q = $this->_db->prepare('INSERT INTO administrations SET id_admin = :id_admin, nom_admin =:nom_admin, sub_admin =:sub_admin');
 		// Assignation des valeurs pour id_admin, nom_admin, prenom_admin
 		$q->bindValue(':id_admin', $administration->id_admin(), PDO::PARAM_INT);
 		$q->bindValue(':nom_admin', $administration->nom_admin());
+		$q->bindValue(':sub_admin', $administration->sub_admin());
 		// Exécution de la requête.
 		$q->execute();
 	}
@@ -51,10 +52,11 @@ class AdministrationsManager
 	public function update(Administrations $administration)
 	{
 		// Prépare une requête de statut UPDATE.
-		$q = $this->_db->prepare('UPDATE administrations SET id_admin = :id_admin, nom_admin =:nom_admin WHERE id_admin = :id_admin');
+		$q = $this->_db->prepare('UPDATE administrations SET id_admin = :id_admin, nom_admin =:nom_admin, sub_admin =:sub_admin WHERE id_admin = :id_admin');
 		// Assignation des valeurs à la requête.
 		$q->bindValue(':id_admin', $administration->id_admin(), PDO::PARAM_INT);
 		$q->bindValue(':nom_admin', $administration->nom_admin());
+		$q->bindValue(':sub_admin', $administration->sub_admin());
 		// Exécution de la requête.
 		$q->execute();
 	}
