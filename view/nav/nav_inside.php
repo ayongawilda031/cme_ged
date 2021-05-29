@@ -1,8 +1,8 @@
 <?php
     $outil1 = new Outils($_GET);
-	$popopo = (isset($_GET['page'], $_GET['section']) AND $_GET['page']=='service' AND ($_GET['section']==$_SESSION['nom_inst'] OR $_SESSION['nom_inst']=='all') AND ($outil1->check_name($_GET)!='error404' OR $_SESSION['fonction_personne']!='exclu')) OR ($outil1->check_name($_GET)!='error404' OR $_SESSION['fonction_personne']!='exclu');
+	//$popopo = (isset($_GET['page'], $_GET['section']) AND $_GET['page']=='service' AND ($_GET['section']==$_SESSION['nom_inst'] OR $_SESSION['nom_inst']=='all') AND ($outil1->check_name($_GET)!='error404' OR $_SESSION['fonction_personne']!='exclu')) OR ($outil1->check_name($_GET)!='error404' OR $_SESSION['fonction_personne']!='exclu');
 	
-	//var_dump($outil1->check_img($_GET), $_SESSION, $popopo);
+	
 	if ($outil1->check_name($_GET)!='error404' OR $_SESSION['fonction_personne']!='exclu') {	
 		?>
 		<div class="container-fluid avnav">

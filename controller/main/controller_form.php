@@ -58,7 +58,7 @@ else if (array_key_exists('submit_connect', $donnees) AND array_key_exists('mail
                         //on recupère le nom de l'établissement
                         $etab = new EtablissementsManager($db);
                         $instiRecup = $etab->get($_SESSION['id_inst']);
-                        $_SESSION['nom_inst']= $instiRecup->sub_etab();
+                        $_SESSION['nom_inst']= $instiRecup->nom_etab();
                     }
                     else if (is_null($id_dep)) {
                         $_SESSION['institution'] = 'administrations';
@@ -66,7 +66,7 @@ else if (array_key_exists('submit_connect', $donnees) AND array_key_exists('mail
                         //on recupère le nom de l'administration
                         $admin = new AdministrationsManager($db);
                         $instiRecup = $admin->get($_SESSION['id_inst']);
-                        $_SESSION['nom_inst']= $instiRecup->sub_admin();
+                        $_SESSION['nom_inst']= $instiRecup->nom_admin();
 
                     }
                     else {
