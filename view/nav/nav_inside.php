@@ -1,9 +1,22 @@
 <?php
+/* 	$express1 = ($_SESSION['nom_inst'] == 'all');
+	$express2 = ($_SESSION['nom_inst'] == 'EPM' OR $_SESSION['nom_inst'] == 'INS' OR $_SESSION['nom_inst'] == 'FS' OR $_SESSION['nom_inst'] == 'ED' OR $_SESSION['nom_inst'] == 'RT' OR $_SESSION['nom_inst'] == 'SG');
+	$express3 = (isset($_GET['section'], $_GET['page']) AND $_GET['page']=='service');
+	$express4 = (isset($_GET['section'], $_GET['page']) AND ($_GET['section'] == 'EPM' OR $_GET['section'] == 'INS' OR $_GET['section'] == 'FS' OR $_GET['section'] == 'ED' OR $_GET['section'] == 'RT' OR $_SESSION['nom_inst'] == 'SG'));
+ */
+	 if (($_SESSION['nom_inst'] == 'EPM' OR $_SESSION['nom_inst'] == 'INS' OR $_SESSION['nom_inst'] == 'FS' OR $_SESSION['nom_inst'] == 'ED' OR $_SESSION['nom_inst'] == 'RT' OR $_SESSION['nom_inst'] == 'SG') AND (isset($_GET['section'], $_GET['page']) AND $_GET['page']=='service')) {
+		$_GET['section']=$_SESSION['nom_inst'];
+	} else if(!(isset($_GET['section'], $_GET['page']) AND ($_GET['section'] == 'EPM' OR $_GET['section'] == 'INS' OR $_GET['section'] == 'FS' OR $_GET['section'] == 'ED' OR $_GET['section'] == 'RT' OR $_SESSION['nom_inst'] == 'SG'))) {
+		$_GET['section']='';
+		$_GET['page']='';
+	} /**/
     $outil1 = new Outils($_GET);
+	
+	//var_dump($_SESSION, $_GET);
 	//$popopo = (isset($_GET['page'], $_GET['section']) AND $_GET['page']=='service' AND ($_GET['section']==$_SESSION['nom_inst'] OR $_SESSION['nom_inst']=='all') AND ($outil1->check_name($_GET)!='error404' OR $_SESSION['fonction_personne']!='exclu')) OR ($outil1->check_name($_GET)!='error404' OR $_SESSION['fonction_personne']!='exclu');
 	
 	
-	if ($outil1->check_name($_GET)!='error404' OR $_SESSION['fonction_personne']!='exclu') {	
+	if (($outil1->check_name($_GET)!='error404' OR $_SESSION['fonction_personne']!='exclu')) {	
 		?>
 		<div class="container-fluid avnav">
 			<div class="row">
