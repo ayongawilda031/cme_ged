@@ -7,6 +7,7 @@ class Role
 	private $_id_dirig;
 	private $_id_personne;
 	private $_date_role;
+	private $_censure;
 	public function __construct(array $donnees)
 	{
 		foreach ($donnees as $key => $value)
@@ -29,6 +30,10 @@ class Role
 	public function date_role(){
 		return $this->_date_role;
 	}
+	public function censure(){
+		return $this->_censure;
+	}
+
 
 	//definition des setters
 
@@ -59,6 +64,14 @@ class Role
 		if (is_string($date_role))
 		{
 			$this->_date_role = $date_role;
+		}
+	}
+	public function setCensure($censure)
+	{
+		// On vérifie qu'il s'agit bien d'une chaîne de caractères.
+		if ($censure >= 0)
+		{
+			$this->_censure = $censure;
 		}
 	}
 

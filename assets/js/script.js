@@ -300,6 +300,31 @@ $(document).ready(function(){
             $('.hide_pan').fadeIn();
           });
         });
+        
+        //script permettant de désactiver un utilisateur
+        $('.rdStatut').on('click', function () {
+          var rdId_personne=$(this).parent('.rdCheckStatut').children('.rdId_personne').val();
+          var rdCensure=$(this).val();
+          //alert(rdId_personne);
+          $('.main_row7').prepend('<div class="loading_page"><div class="text-danger">Votre requête est en cours de chargement....</div></div>');
+          $.post("controller/main/ajax/controllerCensure", {id_personne:rdId_personne, censure:rdCensure},
+            function (data, textStatus, jqXHR) {
+              if (data.response) {
+                $('.loading_page').html('<div class="text-success">Votre employer a été censuré avec succès.<button class="btn btn-success back_emploi">Retour</button></div>');
+                $('.back_emploi').on('click', function(event){
+                  $('.loading_page').hide();
+                });
+                
+              } else {
+                $('.loading_page').html('<div class="text-warning">Une erreur est survenue<button class="btn btn-warning back_emploi">Retour</button></div>');
+                $('.back_emploi').on('click', function(event){
+                  $('.loading_page').hide();
+                });
+              }
+            },
+            "json"
+          );
+        });
     }); 
   });
   //interface d'exploration

@@ -9,11 +9,12 @@ class RoleManager
 	public function add(Role $role)
 	{
 		// Préparation de la requête d'insertion.
-		$q = $this->_db->prepare('INSERT INTO role SET id_dirig = :id_dirig, id_personne = :id_personne, date_role = :date_role');
+		$q = $this->_db->prepare('INSERT INTO role SET id_dirig = :id_dirig, id_personne = :id_personne, date_role = :date_role, censure = :censure');
 		// Assignation des valeurs pour id_dirig, nom_dirig, prenom_dirig
 		$q->bindValue(':id_dirig', $role->id_dirig(), PDO::PARAM_INT);
 		$q->bindValue(':id_personne', $role->id_personne(), PDO::PARAM_INT);
 		$q->bindValue(':date_role', $role->date_role());
+		$q->bindValue(':censure', $role->censure(), PDO::PARAM_INT);
 		// Exécution de la requête.
 		$q->execute();
 	}
@@ -118,6 +119,22 @@ class RoleManager
 			$infos[] = new Role($donnees);
 		} 
 		return $infos;
+	}
+	public function update($id_personne, $censure)
+	{
+		$id_personne = (int)$id_personne;
+		$censure = (int)$censure;
+		// Prépare une requête de role UPDATE.
+		if ($censure==0) {
+			$q = $this->_db->prepare('UPDATE role SET censure =1 WHERE id_personne = :id_personne');
+		} else {
+			$q = $this->_db->prepare('UPDATE role SET censure =0 WHERE id_personne = :id_personne');
+		}
+		
+		// Assignation des valeurs à la requête.
+		$q->bindValue(':id_personne', $id_personne, PDO::PARAM_INT);
+		// Exécution de la requête.
+		$q->execute();
 	}
 	public function setDb(PDO $db)
 	{

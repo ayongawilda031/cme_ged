@@ -168,3 +168,23 @@ body{
         }
     }
 }
+//interface des employers
+.loading_page{
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    background: transparent;
+    z-index: 1000;
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    left: 0;
+    top: 0;
+    div{
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px #a2acb9;
+    }
+}

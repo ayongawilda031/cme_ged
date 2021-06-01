@@ -44,8 +44,10 @@ else if (array_key_exists('submit_connect', $donnees) AND array_key_exists('mail
                 session_start();
                 $roleMan = new RoleManager($db);
                 $role=$roleMan->getPers($id_personne);
+                $_SESSION['censure'] = 0;
                 if ($role!='vide') {
                     $id_dirig = $role->id_dirig();
+                    $_SESSION['censure'] = $role->censure();
                     $dirigMan = new DirigeantsManager($db);
                     $dirigeant = $dirigMan->get($id_dirig);
                     $_SESSION['fonction_personne']=$dirigeant->fonction_dirig();

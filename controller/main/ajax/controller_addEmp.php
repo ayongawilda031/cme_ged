@@ -63,7 +63,9 @@ if ($_POST) {
 										$donnee_role = array(
 											'id_dirig' => $id_dirig, 
 											'id_personne' => $id_personne,
-											'date_role'=>date('Y-m-d H:m:s'),);
+											'date_role'=>date('Y-m-d H:m:s'),
+											'censure'=>0,
+										);
 										$roleMan = new RoleManager($db);
 										$role = new Role($donnee_role);
 										$roleMan->add($role);

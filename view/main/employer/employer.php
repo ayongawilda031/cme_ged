@@ -146,6 +146,13 @@
         if ($role!='vide') {
         
           $id_personne=$role->id_personne();
+          //on verifie si la personne est censurée ou pas
+          $censure = $role->censure();
+          if ($censure==0) {
+            $attrCensure ="";
+          }else{
+            $attrCensure ="checked";
+          }
           $personne_current = $personne->get($id_personne);
           $i_art+=1;
           $sms_art = ''; 
@@ -159,9 +166,10 @@
         <th><?=$grade_dirig?></th>
         <th><?=$droit_dirig?></th>
         <th><?=$personne_current->tel_personne()?></th>
-        <th>
-          <input type="checkbox" name="statut" id="rdStatut">
-          désactivé
+        <th class="rdCheckStatut">
+          <input type="hidden" value="<?=$id_personne?>" name="rdId_personne" class="rdId_personne">
+          <input type="checkbox" value='<?=$censure?>' <?=$attrCensure?> name="statut" class="rdStatut">
+          <span>désactivé</span>          
         </th>
       </tr>
       <?php 
