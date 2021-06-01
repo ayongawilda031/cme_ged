@@ -6,7 +6,7 @@
  */
 	 if (($_SESSION['nom_inst'] == 'EPM' OR $_SESSION['nom_inst'] == 'INS' OR $_SESSION['nom_inst'] == 'FS' OR $_SESSION['nom_inst'] == 'ED' OR $_SESSION['nom_inst'] == 'RT' OR $_SESSION['nom_inst'] == 'SG') AND (isset($_GET['section'], $_GET['page']) AND $_GET['page']=='service')) {
 		$_GET['section']=$_SESSION['nom_inst'];
-	} else if(!(isset($_GET['section'], $_GET['page']) AND ($_GET['section'] == 'EPM' OR $_GET['section'] == 'INS' OR $_GET['section'] == 'FS' OR $_GET['section'] == 'ED' OR $_GET['section'] == 'RT' OR $_SESSION['nom_inst'] == 'SG'))) {
+	} else if(!(isset($_GET['section'], $_GET['page']) AND ($_GET['section'] == 'EPM' OR $_GET['section'] == 'INS' OR $_GET['section'] == 'FS' OR $_GET['section'] == 'ED' OR $_GET['section'] == 'RT' OR $_GET['section'] == 'SG'))) {
 		$_GET['section']='';
 		$_GET['page']='';
 	} /**/
