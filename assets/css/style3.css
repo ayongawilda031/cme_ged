@@ -236,4 +236,9 @@ body {
   -webkit-box-shadow: 0px 0px 10px #a2acb9;
           box-shadow: 0px 0px 10px #a2acb9;
 }
+
+.detail_action_all {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
 /*# sourceMappingURL=style3.css.map */

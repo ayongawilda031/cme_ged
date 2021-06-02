@@ -2,7 +2,7 @@
 if (isset($_SESSION['censure']) AND $_SESSION['censure']==1) {
 	session_destroy();
 	session_start();
-   $_SESSION['gly'] = 'Votre compte a été bloqué pa l\'Administrateur. vous n\'êtes plus authorisé !';
+   $_SESSION['gly'] = 'Votre compte a été bloqué par l\'Administrateur. vous n\'êtes plus authorisé !';
    
    $_SESSION['color'] = 'text-danger'; 
 }

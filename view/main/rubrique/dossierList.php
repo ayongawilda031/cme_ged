@@ -46,6 +46,30 @@ if (!empty($dossierList)) {
                     <span class="traite_explo_span">Description :</span>
                     <span><?=$row->description_dossier()?></span>
                 </li>
+                <li class="list-group-item row detail_action_all"> 
+                    <div class="col-xs-3">                       
+                        <input type="hidden" value="" name="" class="">
+                        <input type="checkbox" value='' name="" class="">
+                        <span>Visible</span>
+                    </div>
+                    <div class="col-xs-3 text-muted">                       
+                        <input type="hidden" value="" name="" class="">
+                        <input type="checkbox" value='' name="" class="">
+                        <span>Partager</span>
+                    </div>
+                    <div class="col-xs-3 text-primary">                       
+                        <!-- <input type="hidden" value="" name="" class="">
+                        <input type="checkbox" value='' name="" class=""> -->
+                        <span class="glyphicon glyphicon-download"></span>
+                        <span>Télécharger</span>
+                    </div>
+                    <div class="col-xs-3 text-danger">                       
+                        <!-- <input type="hidden" value="" name="" class="">
+                        <input type="checkbox" value='' name="" class=""> -->
+                        <span class="glyphicon glyphicon-remove"></span>
+                        <span>Supprimer</span>
+                    </div>
+                </li>
             </ul>
         </li>
         <?php 

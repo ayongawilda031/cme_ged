@@ -303,14 +303,28 @@ $(document).ready(function(){
         
         //script permettant de désactiver un utilisateur
         $('.rdStatut').on('click', function () {
+          $(this).addClass('rdStatut_active');
           var rdId_personne=$(this).parent('.rdCheckStatut').children('.rdId_personne').val();
           var rdCensure=$(this).val();
           //alert(rdId_personne);
           $('.main_row7').prepend('<div class="loading_page"><div class="text-danger">Votre requête est en cours de chargement....</div></div>');
           $.post("controller/main/ajax/controllerCensure", {id_personne:rdId_personne, censure:rdCensure},
             function (data, textStatus, jqXHR) {
-              if (data.response) {
-                $('.loading_page').html('<div class="text-success">Votre employer a été censuré avec succès.<button class="btn btn-success back_emploi">Retour</button></div>');
+              if (data.response=="success") {
+                var sms_censure='';
+                if (data.censure==1) {
+                  sms_censure='Votre employer a été censuré avec succès!';
+                  $('.rdStatut_active').val(data.censure);
+                  $('.rdStatut').removeClass('rdStatut_active');
+
+                }
+                else if(data.censure==0){
+                  sms_censure='Votre employer a été débloqué avec succès!';
+                  $('.rdStatut_active').val(data.censure);
+                  $('.rdStatut').removeClass('rdStatut_active');
+
+                }
+                $('.loading_page').html('<div class="text-success">'+sms_censure+'<button class="btn btn-success back_emploi">Retour</button></div>');
                 $('.back_emploi').on('click', function(event){
                   $('.loading_page').hide();
                 });
