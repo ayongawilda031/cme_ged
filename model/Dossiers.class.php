@@ -11,6 +11,8 @@ class Dossiers
 	private $_date_statut;
 	private $_id_rubrique;
 	private $_id_statut;
+	private $_visible_dossier;
+	private $_partage_dossier;
 	public function __construct(array $donnees)
 	{
 		foreach ($donnees as $key => $value)
@@ -46,6 +48,14 @@ class Dossiers
 	}
 	public function id_statut(){
 		return $this->_id_statut;
+	}
+	public function visible_dossier()
+	{
+		return $this->_visible_dossier;
+	}
+	public function partage_dossier()
+	{
+		return $this->_partage_dossier;
 	}
 	
 	//definition des setters
@@ -113,6 +123,24 @@ class Dossiers
 		{
 			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
 			$this->_id_statut = $id_statut;
+		}
+	}
+	public function setVisible_dossier($visible_dossier)
+	{
+		// On vérifie ensuite si ce nombre est bien strictementpositif.
+		if ($visible_dossier > 0)
+		{
+			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
+			$this->_visible_dossier = $visible_dossier;
+		}
+	}
+	public function setPartage_dossier($partage_dossier)
+	{
+		// On vérifie ensuite si ce nombre est bien strictementpositif.
+		if ($partage_dossier > 0)
+		{
+			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
+			$this->_partage_dossier = $partage_dossier;
 		}
 	}
 }

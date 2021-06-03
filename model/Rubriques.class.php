@@ -7,6 +7,8 @@ class Rubriques
 	private $_nom_rubrique;
 	private $_id_admin;
 	private $_id_etab;
+	private $_visible_rubrique;
+	private $_partage_rubrique;
 	public function __construct(array $donnees)
 	{
 		foreach ($donnees as $key => $value)
@@ -32,6 +34,14 @@ class Rubriques
 	}
 	public function id_etab(){
 		return $this->_id_etab;
+	}
+	public function visible_rubrique()
+	{
+		return $this->_visible_rubrique;
+	}
+	public function partage_rubrique()
+	{
+		return $this->_partage_rubrique;
 	}
 	//definition des setters
 
@@ -72,6 +82,24 @@ class Rubriques
 		{
 			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
 			$this->_id_etab = $id_etab;
+		}
+	}
+	public function setVisible_rubrique($visible_rubrique)
+	{
+		// On vérifie ensuite si ce nombre est bien strictementpositif.
+		if ($visible_rubrique > 0)
+		{
+			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
+			$this->_visible_rubrique = $visible_rubrique;
+		}
+	}
+	public function setPartage_rubrique($partage_rubrique)
+	{
+		// On vérifie ensuite si ce nombre est bien strictementpositif.
+		if ($partage_rubrique > 0)
+		{
+			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
+			$this->_partage_rubrique = $partage_rubrique;
 		}
 	}
 }

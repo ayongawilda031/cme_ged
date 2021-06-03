@@ -352,6 +352,48 @@ $(document).ready(function(){
     });
     //on charge la liste des rubriques
     $('#explore_rub').load('view/main/rubrique/rubrique.php?section='+vvvv+'', function(){
+      //algo pour gerer la visibilité d'une rubrique
+      $(".detail_action_allV").on('click', function(){
+        $(this).addClass('detail_action_allV_active');
+        var rbId_rubrique = $(this).parent('.col-xs-3').parent('.detail_action_all').parent('.list-group').parent('.detail_rub').children('.rbId').val();
+        var rbVisible = $(this).val();
+        var rbIduser = $(this).parent('.col-xs-3').children('.rbIduser').val();
+        //alert(rbId_rubrique+' '+rbVisible+' '+rbIduser);
+        //on initialise l'interface de notification
+        $('.main_row6').prepend('<div class="loading_page"><div class="text-danger">Votre requête est en cours de chargement....</div></div>');
+        //ensuite on lance notre requête asynchrone
+        $.post("controller/main/ajax/controllerVisibleRb.php", {id_personne:rbIduser, id_rubrique:rbId_rubrique, visible_rubrique:rbVisible},
+          function (data, textStatus, jqXHR) {
+            if (data.response=="success") {
+              var sms_visible_rubrique='';
+              if (data.visible_rubrique==0) {
+                sms_visible_rubrique='Votre rubrique a été masquée avec succès!';
+                $('.detail_action_allV_active').val(data.visible_rubrique);
+                $('.detail_action_allV').removeClass('detail_action_allV_active');
+
+              }
+              else if(data.visible_rubrique==1){
+                sms_visible_rubrique='Votre rubrique a été rendue visible avec succès!';
+                $('.detail_action_allV_active').val(data.visible_rubrique);
+                $('.detail_action_allV').removeClass('detail_action_allV_active');
+
+              }
+              $('.loading_page').html('<div class="text-success">'+sms_visible_rubrique+'<button class="btn btn-success back_emploi">Retour</button></div>');
+              $('.back_emploi').on('click', function(event){
+                $('.loading_page').hide();
+              });
+              
+            } else {
+              $('.loading_page').html('<div class="text-warning">Une erreur est survenue : '+data.visible+'<button class="btn btn-warning back_emploi">Retour</button></div>');
+              $('.back_emploi').on('click', function(event){
+                $('.loading_page').hide();
+              });
+            }
+          },
+          "json"
+        );
+
+      });
       //algorithme de recheche de rubrique
       $('#recherche').addClass('recherche_rub').removeClass('recherche_doss').removeClass('recherche_doc');
       $('.recherche_rub').keyup(function() {

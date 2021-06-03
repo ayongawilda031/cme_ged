@@ -75,12 +75,30 @@ class RubriquesManager
 	public function update(Rubriques $rubrique)
 	{
 		// Prépare une requête de type UPDATE.
-		$q = $this->_db->prepare('UPDATE rubriques SET nom_rubrique =:nom_rubrique WHERE id_rubrique = :id_rubrique, id_admin=:id_admin, id_etab=:id_etab');
+		$q = $this->_db->prepare('UPDATE rubriques SET nom_rubrique =:nom_rubrique, id_admin=:id_admin, id_etab=:id_etab, visible_rubrique =:visible_rubrique, partage_rubrique =:partage_rubrique WHERE id_rubrique = :id_rubrique');
 		// Assignation des valeurs à la requête.
 		$q->bindValue(':id_rubrique', $rubrique->id_rubrique(), PDO::PARAM_INT);
 		$q->bindValue(':nom_rubrique', $rubrique->nom_rubrique());
 		$q->bindValue(':id_admin', $rubrique->id_admin(), PDO::PARAM_INT);
 		$q->bindValue(':id_etab', $rubrique->id_etab(), PDO::PARAM_INT);
+		$q->bindValue(':visible_rubrique', $rubrique->visible_rubrique(), PDO::PARAM_INT);
+		$q->bindValue(':partage_rubrique', $rubrique->partage_rubrique(), PDO::PARAM_INT);
+		// Exécution de la requête.
+		$q->execute();
+	}
+	public function updateVisible($id_rubrique, $visible_rubrique)
+	{
+		$id_rubrique = (int)$id_rubrique;
+		$visible_rubrique = (int)$visible_rubrique;
+		// Prépare une requête de rubriques UPDATE.
+		if ($visible_rubrique==0) {
+			$q = $this->_db->prepare('UPDATE rubriques SET visible_rubrique =1 WHERE id_rubrique = :id_rubrique');
+		} else {
+			$q = $this->_db->prepare('UPDATE rubriques SET visible_rubrique =0 WHERE id_rubrique = :id_rubrique');
+		}
+		
+		// Assignation des valeurs à la requête.
+		$q->bindValue(':id_rubrique', $id_rubrique, PDO::PARAM_INT);
 		// Exécution de la requête.
 		$q->execute();
 	}

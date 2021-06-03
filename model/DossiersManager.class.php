@@ -87,7 +87,7 @@ class DossiersManager
 	public function update(Dossiers $dossier)
 	{
 		// Prépare une requête de type UPDATE.
-		$q = $this->_db->prepare('UPDATE dossiers SET id_dossier = :id_dossier, nom_dossier =:nom_dossier, description_dossier = :description_dossier, date_dossier = :date_dossier, date_statut = :date_statut, id_rubrique = :id_rubrique,  id_statut = :id_statut');
+		$q = $this->_db->prepare('UPDATE dossiers SET nom_dossier =:nom_dossier, description_dossier = :description_dossier, date_dossier = :date_dossier, date_statut = :date_statut, id_rubrique = :id_rubrique,  id_statut = :id_statut, visible_rubrique =:visible_rubrique, partage_rubrique =:partage_rubrique WHERE id_dossier = :id_dossier');
 		// Assignation des valeurs à la requête.
 		$q->bindValue(':id_dossier', $dossier->id_dossier(), PDO::PARAM_INT);
 		$q->bindValue(':nom_dossier', $dossier->nom_dossier());
@@ -96,6 +96,8 @@ class DossiersManager
 		$q->bindValue(':date_statut', $statut->date_statut());
 		$q->bindValue(':id_rubrique', $dossier->id_rubrique(), PDO::PARAM_INT);
 		$q->bindValue(':id_statut', $dossier->id_statut(), PDO::PARAM_INT);
+		$q->bindValue(':visible_dossier', $dossier->visible_dossier(), PDO::PARAM_INT);
+		$q->bindValue(':partage_dossier', $dossier->partage_dossier(), PDO::PARAM_INT);
 		// Exécution de la requête.
 		$q->execute();
 	}

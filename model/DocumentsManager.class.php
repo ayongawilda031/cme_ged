@@ -85,7 +85,7 @@ class DocumentsManager
 	public function update(Documents $documents)
 	{
 		// Prépare une requête de type UPDATE.
-		$q = $this->_db->prepare('UPDATE documents SET id_document = :id_document, nom_document = :nom_document, description_document = :description_document,  taille_document =:taille_document, extension_document = :extension_document, chemin_document = :chemin_document, date_document = :date_document, id_dossier = :id_dossier, id_personne = :id_personne, id_type = :id_type');
+		$q = $this->_db->prepare('UPDATE documents SET nom_document = :nom_document, description_document = :description_document,  taille_document =:taille_document, extension_document = :extension_document, chemin_document = :chemin_document, date_document = :date_document, id_dossier = :id_dossier, id_personne = :id_personne, id_type = :id_type, visible_document =:visible_document, partage_document =:partage_document WHERE id_document = :id_document');
 		// Assignation des valeurs à la requête.
 		$q->bindValue(':id_document', $documents->id_document(), PDO::PARAM_INT);
 		$q->bindValue(':nom_document', $documents->nom_document());
@@ -97,6 +97,8 @@ class DocumentsManager
 		$q->bindValue(':id_dossier', $documents->id_dossier(), PDO::PARAM_INT);
 		$q->bindValue(':id_personne', $documents->id_personne(), PDO::PARAM_INT);
 		$q->bindValue(':id_type', $documents->id_type(), PDO::PARAM_INT);
+		$q->bindValue(':visible_document', $document->visible_document(), PDO::PARAM_INT);
+		$q->bindValue(':partage_document', $document->partage_document(), PDO::PARAM_INT);
 		
 		// Exécution de la requête.
 		$q->execute();

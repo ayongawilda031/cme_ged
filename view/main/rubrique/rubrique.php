@@ -1,6 +1,8 @@
 <?php 
+session_start();
 include_once '../../../setting.php';
 include_once '../../../controller/Outils.class.php';
+$id_user = (int)$_SESSION['id_personne'];
 $outil1 = new Outils($_GET);
 $rubrique = new RubriquesManager($db);
 $dossier = new DossiersManager($db);
@@ -36,10 +38,19 @@ else{
     </li>
     <?php
     //$rubrique_list = $rubrique->getList();
+    $testRb = 0;
     if (!empty($rubrique_list)) {
+        //var_dump($rubrique_list);
         $i=1;
         foreach ($rubrique_list as $row) {
             $id_rubrique = $row->id_rubrique();
+            $visible_rubrique = (int)$row->visible_rubrique();
+            //on verifie si la rubrique est masquée ou pas
+            if ($visible_rubrique==0) {
+              $attrvisible_rubrique ="checked";
+            }else{
+              $attrvisible_rubrique ="";
+            }
             $dossier_use = $dossier->getListRub($id_rubrique);
             $total = 0;
             //on compte le nombre de documents ajoutés
@@ -61,64 +72,71 @@ else{
             $personneMan= new PersonnesManager($db);
             $personne = $personneMan->get($id_personne);
             $nom_personne = $personne->nom_personne()." ".$personne->prenom_personne();
-            ?>
-            <li class="list-group-item li_column result_search">
-                <span class="rub_name"><?=$row->nom_rubrique()?></span>
-                <span>
-                    <?=$nbr_dossier?>
-                    <span class="glyphicon glyphicon-list-alt"></span>
-                </span>
-                <span>
-                    <?=$total?>
-                    <span class="glyphicon glyphicon-file"></span>
-                </span>
-                <span class="glyphicon glyphicon-folder-close open_rub"></span>
-                <!-- <span class="glyphicon glyphicon-download-alt down_rub"></span> -->
-                <span class="glyphicon glyphicon-plus-sign plus_rub"></span>
-                <span class="glyphicon glyphicon-minus-sign minus_rub"></span>
-            </li>
-            <li class="list-group-item detail_rub">
-                <input type="hidden" name="id_rubrique" value="<?=$id_rubrique?>">
-                <ul class="list-group">
-                    <li class="list-group-item text-muted">
-                        <span class="traite_explo_span">Créé le :</span>
-                        <span><?=$traitement->date_traitement()?></span>
-                    </li>
-                    <li class="list-group-item text-muted">
-                        <span class="traite_explo_span">Créé par :</span>
-                        <span>Mr <?=$nom_personne?></span>
-                    </li>
-                    <li class="list-group-item text-muted">
-                        <span class="traite_explo_span">Description :</span>
-                        <span><?=$traitement->description_traitement()?></span>
-                    </li>
-                    <li class="list-group-item row detail_action_all"> 
-                        <div class="col-xs-3">                       
-                            <input type="hidden" value="" name="" class="">
-                            <input type="checkbox" value='' name="" class="">
-                            <span>Visible</span>
-                        </div>
-                        <div class="col-xs-3 text-muted">                       
-                            <input type="hidden" value="" name="" class="">
-                            <input type="checkbox" value='' name="" class="">
-                            <span>Partager</span>
-                        </div>
-                        <div class="col-xs-3 text-primary">                       
-                            <!-- <input type="hidden" value="" name="" class="">
-                            <input type="checkbox" value='' name="" class=""> -->
-                            <span class="glyphicon glyphicon-download"></span>
-                            <span>Télécharger</span>
-                        </div>
-                        <div class="col-xs-3 text-danger">                       
-                            <!-- <input type="hidden" value="" name="" class="">
-                            <input type="checkbox" value='' name="" class=""> -->
-                            <span class="glyphicon glyphicon-remove"></span>
-                            <span>Supprimer</span>
-                        </div>
-                    </li>
-                </ul>
-            </li>
-            <?php 
+            if ($visible_rubrique==1 OR $id_user==1) {
+                $testRb=1;
+                ?>
+                <li class="list-group-item li_column result_search">
+                    <span class="rub_name"><?=$row->nom_rubrique()?></span>
+                    <span>
+                        <?=$nbr_dossier?>
+                        <span class="glyphicon glyphicon-list-alt"></span>
+                    </span>
+                    <span>
+                        <?=$total?>
+                        <span class="glyphicon glyphicon-file"></span>
+                    </span>
+                    <span class="glyphicon glyphicon-folder-close open_rub"></span>
+                    <!-- <span class="glyphicon glyphicon-download-alt down_rub"></span> -->
+                    <span class="glyphicon glyphicon-plus-sign plus_rub"></span>
+                    <span class="glyphicon glyphicon-minus-sign minus_rub"></span>
+                </li>
+                <li class="list-group-item detail_rub">
+                    <input type="hidden" name="id_rubrique" class="rbId" value="<?=$id_rubrique?>">
+                    <ul class="list-group">
+                        <li class="list-group-item text-muted">
+                            <span class="traite_explo_span">Créé le :</span>
+                            <span><?=$traitement->date_traitement()?></span>
+                        </li>
+                        <li class="list-group-item text-muted">
+                            <span class="traite_explo_span">Créé par :</span>
+                            <span>Mr <?=$nom_personne?></span>
+                        </li>
+                        <li class="list-group-item text-muted">
+                            <span class="traite_explo_span">Description :</span>
+                            <span><?=$traitement->description_traitement()?></span>
+                        </li>
+                        <?php if ($id_user==1) {
+                            ?>
+                            <li class="list-group-item row detail_action_all"> 
+                                <div class="col-xs-3">
+                                    <input type="hidden" value="<?=$id_user?>" name="id_user" class="rbIduser">                      
+                                    <input type="checkbox" <?=$attrvisible_rubrique?> value='<?=$visible_rubrique?>' name="visible" class="detail_action_allV">
+                                    <span>Masquer</span>
+                                </div>
+                                <div class="col-xs-3 text-muted">                       
+                                    <input type="hidden" value="" name="" class="">
+                                    <input type="checkbox" value='' name="" class="">
+                                    <span>Partager</span>
+                                </div>
+                                <div class="col-xs-3 text-primary">                       
+                                    <!-- <input type="hidden" value="" name="" class="">
+                                    <input type="checkbox" value='' name="" class=""> -->
+                                    <span class="glyphicon glyphicon-download"></span>
+                                    <span>Télécharger</span>
+                                </div>
+                                <div class="col-xs-3 text-danger">                       
+                                    <!-- <input type="hidden" value="" name="" class="">
+                                    <input type="checkbox" value='' name="" class=""> -->
+                                    <span class="glyphicon glyphicon-remove"></span>
+                                    <span>Supprimer</span>
+                                </div>
+                            </li>
+                            <?php
+                        }?>
+                    </ul>
+                </li>
+                <?php
+            }
             $i++;
         }
     }

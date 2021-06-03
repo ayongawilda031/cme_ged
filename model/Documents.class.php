@@ -14,6 +14,8 @@ class Documents
 	private $_id_dossier;	
 	private $_id_personne;	
 	private $_id_type;
+	private $_visible_document;
+	private $_partage_document;
 	public function __construct(array $donnees)
 	{
 		foreach ($donnees as $key => $value)
@@ -61,6 +63,14 @@ class Documents
 	}
 	public function id_type(){
 		return $this->_id_type;
+	}
+	public function visible_document()
+	{
+		return $this->_visible_document;
+	}
+	public function partage_document()
+	{
+		return $this->_partage_document;
 	}
 	
 	//definition des setters
@@ -165,6 +175,24 @@ class Documents
 		{
 			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
 			$this->_id_type = $id_type;
+		}
+	}
+	public function setVisible_document($visible_document)
+	{
+		// On vérifie ensuite si ce nombre est bien strictementpositif.
+		if ($visible_document > 0)
+		{
+			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
+			$this->_visible_document = $visible_document;
+		}
+	}
+	public function setPartage_document($partage_document)
+	{
+		// On vérifie ensuite si ce nombre est bien strictementpositif.
+		if ($partage_document > 0)
+		{
+			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
+			$this->_partage_document = $partage_document;
 		}
 	}
 }
