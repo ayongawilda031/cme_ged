@@ -10,6 +10,8 @@ $(document).ready(function() {
         $('.bbBottomTitle h2').css('color', '#858e97').text('Cliquer sur le logo de l\'établissement')
         //alert('okok')
     });
+    //gestion des upload
+    //$('.file-upload').file_upload();
 });
 function traduire(mot){
     var motInit = '';

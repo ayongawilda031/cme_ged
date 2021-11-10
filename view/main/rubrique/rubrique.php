@@ -3,7 +3,7 @@ session_start();
 include_once '../../../setting.php';
 include_once '../../../controller/Outils.class.php';
 $id_user = (int)$_SESSION['id_personne'];
-$outil1 = new Outils($_GET);
+$outil1 = new Outils($_GET, $db);
 $rubrique = new RubriquesManager($db);
 $dossier = new DossiersManager($db);
 $document = new DocumentsManager($db);
@@ -45,11 +45,26 @@ else{
         foreach ($rubrique_list as $row) {
             $id_rubrique = $row->id_rubrique();
             $visible_rubrique = (int)$row->visible_rubrique();
+            $share_rubrique = (int)$row->partage_rubrique();
+            //on initialise les variables du bouton partagé
+            $attrshare_rubrique = 'unchecked';
+            if ($row->partage_rubrique()==1) {
+                $attrshare_rubrique="checked";
+                $rbStyle = 'style="background:#1789d9 !important"';
+            }
             //on verifie si la rubrique est masquée ou pas
             if ($visible_rubrique==0) {
               $attrvisible_rubrique ="checked";
-            }else{
+              $rbStyle = 'style="background:#f2eaea"';
+              if ($row->partage_rubrique()==1) {
+                  $rbStyle = 'style="background:#1789d9 !important"';
+              }
+            }else{//si la rubrique est visible
               $attrvisible_rubrique ="";
+              $rbStyle = '';
+              if ($row->partage_rubrique()==1) {
+                  $rbStyle = 'style="background:#1789d9 !important; color:#fff !important;"';
+              }
             }
             $dossier_use = $dossier->getListRub($id_rubrique);
             $total = 0;
@@ -72,10 +87,9 @@ else{
             $personneMan= new PersonnesManager($db);
             $personne = $personneMan->get($id_personne);
             $nom_personne = $personne->nom_personne()." ".$personne->prenom_personne();
-            if ($visible_rubrique==1 OR $id_user==1) {
-                $testRb=1;
+            if ($visible_rubrique==1 OR (isset($_SESSION['droit']) AND ($_SESSION['droit']=='superUser' OR $_SESSION['droit']=='admin1'))) {
                 ?>
-                <li class="list-group-item li_column result_search">
+                <li class="list-group-item li_column result_search" <?=$rbStyle?>>
                     <span class="rub_name"><?=$row->nom_rubrique()?></span>
                     <span>
                         <?=$nbr_dossier?>
@@ -105,7 +119,7 @@ else{
                             <span class="traite_explo_span">Description :</span>
                             <span><?=$traitement->description_traitement()?></span>
                         </li>
-                        <?php if ($id_user==1) {
+                        <?php if (isset($_SESSION['droit']) AND ($_SESSION['droit']=='superUser' OR $_SESSION['droit']=='admin1')) {
                             ?>
                             <li class="list-group-item row detail_action_all"> 
                                 <div class="col-xs-3">
@@ -113,10 +127,11 @@ else{
                                     <input type="checkbox" <?=$attrvisible_rubrique?> value='<?=$visible_rubrique?>' name="visible" class="detail_action_allV">
                                     <span>Masquer</span>
                                 </div>
-                                <div class="col-xs-3 text-muted">                       
-                                    <input type="hidden" value="" name="" class="">
-                                    <input type="checkbox" value='' name="" class="">
+                                <div class="col-xs-3 text-muted">
+                                    <input type="hidden" value="<?=$id_user?>" name="id_user" class="rbIduser">                      
+                                    <input type="checkbox" <?=$attrshare_rubrique?> value='<?=$share_rubrique?>' name="share" class="detail_action_allS">
                                     <span>Partager</span>
+                                        
                                 </div>
                                 <div class="col-xs-3 text-primary">                       
                                     <!-- <input type="hidden" value="" name="" class="">

@@ -10,9 +10,9 @@
 		$_GET['section']='';
 		$_GET['page']='';
 	} /**/
-    $outil1 = new Outils($_GET);
+    $outil1 = new Outils($_GET, $db);
 	
-	//var_dump($_SESSION, $_GET);
+	//var_dump($outil1->etab_img());
 	//$popopo = (isset($_GET['page'], $_GET['section']) AND $_GET['page']=='service' AND ($_GET['section']==$_SESSION['nom_inst'] OR $_SESSION['nom_inst']=='all') AND ($outil1->check_name($_GET)!='error404' OR $_SESSION['fonction_personne']!='exclu')) OR ($outil1->check_name($_GET)!='error404' OR $_SESSION['fonction_personne']!='exclu');
 	
 	
@@ -46,15 +46,20 @@
 								<a href="index.php?page=service">Bibliothèque</a> -->
 								<!-- <span id="Biliothèque">Service</span> -->
 							<!-- </div> -->
-							<?php if(isset($_GET['page']) AND $_GET['page']=='service' ){ ?>
+							<?php
+							if(isset($_GET['page']) AND $_GET['page']=='service' ){ ?>
 								<div class="navLink">
 									<span id="navLinkService" style="<?=$outil1->check_img($_GET)['text']?>">Service</span>
 								</div>
-								<div class="navLink">
-									<input type="hidden" name="fonction" value="ici_fonction_dirig" id="fonction_emp">
-									<span id="navLinkAdd" style="<?=$outil1->check_img($_GET)['text']?>">Ajouter employer</span>
-								</div>
-							<?php } ?>
+								<?php
+								if (isset($_SESSION['droit']) AND ($_SESSION['droit']=='superUser' OR $_SESSION['droit']=='admin1')) {?>
+									<div class="navLink">
+										<input type="hidden" name="fonction" value="ici_fonction_dirig" id="fonction_emp">
+										<span id="navLinkAdd" style="<?=$outil1->check_img($_GET)['text']?>">Gestion des employers</span>
+									</div>
+									<?php
+								}
+							}?>
 							<div class="navLink">
 								<a href="controller/nav/controller_disconnect.php" style="<?=$outil1->check_img($_GET)['text']?>" id="dcnct">deconnexion</a>
 							</div>

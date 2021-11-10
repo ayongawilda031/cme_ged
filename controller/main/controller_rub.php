@@ -13,7 +13,7 @@ if (isset($_POST)) {
         $nom_rubrique = lcfirst($donnees['nom_rubrique']);
         $description_rubrique =$donnees['description_ru'];
         $id_personne = $_SESSION['id_personne'];
-        $caractere  = [';', ',', '"', "'", '$','+', '*','?','<','>',']','[','{','}','+','#','^','|','%','!','=','(',')','`','~',':'];
+        $caractere  = [';', '"', '$','+', '*','?','<','>',']','[','{','}','+','#','^','|','%','!','=','`','~',':'];
         $char_exclu = new SearchChar($nom_rubrique);
         $char_excluTest = $char_exclu->search($caractere);
         if ($char_excluTest=='caractere existant') {
@@ -23,10 +23,10 @@ if (isset($_POST)) {
             //on teste la valeur du groupe pour défnir la nommenclature du nom de l'identifiant de l'institution
             $groupe_check = $donnees['groupe'];
             if ($groupe_check=='institution') {
-                $donnees_rubrique = array('id_rubrique' => '', 'nom_rubrique' => $nom_rubrique, 'id_admin'=>$id_check_recup);
+                $donnees_rubrique = array('id_rubrique' => '', 'nom_rubrique' => $nom_rubrique, 'id_admin'=>$id_check_recup,'id_etab'=>'', 'visible_rubrique'=>1, 'partage_rubrique'=>0);
             }
             else if ($groupe_check=='etablissement') {
-                $donnees_rubrique = array('id_rubrique' => '', 'nom_rubrique' => $nom_rubrique, 'id_etab'=>$id_check_recup);
+                $donnees_rubrique = array('id_rubrique' => '', 'nom_rubrique' => $nom_rubrique, 'id_etab'=>$id_check_recup,  'id_admin'=>'', 'visible_rubrique'=>1, 'partage_rubrique'=>0);
             }
             else $donnees_rubrique = array('id_rubrique' => '', 'nom_rubrique' => $nom_rubrique);
 

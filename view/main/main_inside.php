@@ -156,7 +156,7 @@
         </div>
         <div class="col-xs-12">
           <form  method="POST" class="form-horizontal connect_form" id="form_rubrique">
-                <!--Interface de connection-->
+                <!--Interface d'ajout de rubriques-->
                 <div class="connect_form_div">
                     <input type="hidden" id="onglet_check" name="onglet" value="<?=$outil1->check_img($_GET)['onglet']?>">
                     <input type="hidden" id="groupe_check" name="groupe_check" value="<?=$outil1->check_img($_GET)['groupe']?>">
@@ -238,7 +238,7 @@
     </div>
     <div class="row main_row main_row7">
         <div class="col-xs-12">
-            <h1 id="h1_emp"><span class="glyphicon glyphicon-arrow-left text-danger retour_menu"></span>Le personnel</h1>
+            <h1 id="h1_emp bg-primary"><span class="glyphicon glyphicon-arrow-left text-danger retour_menu"></span>Le personnel</h1>
             <hr>
             <p class="text-justify">
                 Bonjour <?=$_SESSION['nom_personne']?>, vous êtes sur l'interface de gestion du personnel :

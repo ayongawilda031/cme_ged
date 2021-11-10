@@ -63,11 +63,13 @@ $(document).ready(function() {
         
         if (data=='caractere existant') {
           $('#alert_no_ru').show();
-          console.log(data);
+          $('#sms_alert_no_ru').text('Erreur : vous avez entré des caractères alphanumériques non authorisés !');
+          $('#alert_no_ru').removeClass('text-success').addClass('text-danger').fadeIn();
+          //console.log(data);
         }
         else{
           $('#alert_no_ru').hide();
-          console.log(data);
+          //console.log(data);
           if (data==='Error') {
             $('#sms_alert_no_ru').text('Une erreur est survenue');
             $('#alert_no_ru').removeClass('text-danger').addClass('text-success').fadeIn(function() {
@@ -77,14 +79,14 @@ $(document).ready(function() {
           }
           if (data==='exist') {
             $('#sms_alert_no_ru').text('Erreur : rubrique déjà existante');
-            $('#alert_no_ru').removeClass('text-danger').addClass('text-success').fadeIn(function() {
+            $('#alert_no_ru').removeClass('text-danger').addClass('text-warning').fadeIn(function() {
               $('#nom_rubrique').val('');
               $('#description_ru').val('Entrer une brève description... ');
             });
           }
           else if (data==='Success') {
             $('#sms_alert_no_ru').text('La rubrique a été ajoutée avec succès');
-            $('#alert_no_ru').removeClass('text-danger').addClass('text-success').fadeIn(function() {
+            $('#alert_no_ru').removeClass('text-danger').removeClass('text-warning').addClass('text-success').fadeIn(function() {
               $('#nom_rubrique').val('');
               $('#description_ru').val('Entrer une brève description... ');
             });

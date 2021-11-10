@@ -369,12 +369,14 @@ $(document).ready(function(){
               if (data.visible_rubrique==0) {
                 sms_visible_rubrique='Votre rubrique a été masquée avec succès!';
                 $('.detail_action_allV_active').val(data.visible_rubrique);
+                //$('.detail_action_allV_active').parent('.col-xs-3').parent('.detail_action_all').parent('.list-group').parent('.detail_rub')
                 $('.detail_action_allV').removeClass('detail_action_allV_active');
 
               }
               else if(data.visible_rubrique==1){
                 sms_visible_rubrique='Votre rubrique a été rendue visible avec succès!';
                 $('.detail_action_allV_active').val(data.visible_rubrique);
+                //$('.detail_action_allV_active').parent('.col-xs-3').parent('.detail_action_all').parent('.list-group').parent('.detail_rub')
                 $('.detail_action_allV').removeClass('detail_action_allV_active');
 
               }
@@ -394,12 +396,113 @@ $(document).ready(function(){
         );
 
       });
+      //algo pour le partage de la rubrique
+      $(".detail_action_allS").on('click', function(){
+        var rbPartage = $(this).val();
+        var rbIduser = $(this).parent('.col-xs-3').children('.rbIduser').val();
+        var rbId_rubrique = $(this).parent('.col-xs-3').parent('.detail_action_all').parent('.list-group').parent('.detail_rub').children('.rbId').val();
+        //alert('id_rubrique = '+rbId_rubrique+' Statut du partage = '+rbVisible+' id_user= '+rbIduser);
+        //on test si la rubrique à déjà été partagé
+        if (rbPartage==1) {
+          console.log(rbPartage);  
+          $('.main_row6').prepend('\
+            <div class="loading_page">\
+              <div class="text-mute loading_page_div">\
+                <span class="glyphicon glyphicon-remove"></span>\
+                <h3 class="text-danger">Voulez-vous annuler le partage de la rubrique ?</h3>\
+                <button class="btn btn-danger">Oui je le veux !</button>\
+              </div>\
+            </div>\
+          '); 
+          //on ferme la fenêtre d'annulation du partage de la rubrique
+          $('.loading_page div .glyphicon-remove').on('click', function(){
+            $('.loading_page').fadeOut(function(){
+              $(this).remove();
+              //nous devons deselectionner le bouton de partage où l'identifiant correspond à rbId_rubrique
+              /* $('.rbId').each(function (index, element) {
+                //console.log($(element).val())
+                if ($(element).val()==rbId_rubrique) {
+                  var this_check = $(element).parent('.detail_rub').children('.list-group').children('.detail_action_all').children('.col-xs-3').children('.detail_action_allS');
+                  this_check.attr('unchecked');
+  
+                }
+              }); */
+            });
+          });        
+        } else {
+          $('.main_row6').prepend('\
+            <div class="loading_page">\
+              <div class="text-mute loading_page_div">\
+                <span class="glyphicon glyphicon-remove"></span>\
+                <h3 class="text-info">Veuillez choisir les options de partage :</h3>\
+                <div class="loading_step"><span class="glyphicon glyphicon-globe"></span> <span>Partager avec tout le monde</span> <input type="radio" name="shareFor" class="shareForAll"></div>\
+                <div class="loading_step"><span class="glyphicon glyphicon-tower"></span> <span>Partager une administration</span> <input type="radio" name="shareFor" class="shareForOne"></div>\
+                <div class="loading_step forOneChoice hide">\
+                  <h3>Ici figurent la liste des établissements avec qui partagés</h3>\
+                </div>\
+                <button class="btn btn-info">PARTAGER</button>\
+              </div>\
+            </div>\
+          ');
+          //affichage des details de partage à une administration
+          $('.shareForOne').on('click', function () {
+            $('.forOneChoice').removeClass('hide');
+            //on affiche les institutions
+            showAdministrations(rbId_rubrique);
+          });
+          $('.shareForAll').on('click', function () {
+            $('.forOneChoice').addClass('hide');
+            $('.forOneChoice div').remove();
+            $('.loading_page_div button').on('click',function() {
+              //on demarre une requette AJAX permettant de partager la rubrique sur toute la plateforme
+              $.post("controller/main/ajax/controller_share.php", {share:'all', id_rubrique:rbId_rubrique},
+                function (data, textStatus, jqXHR) {
+                  if(data.response!='error'){
+                    let statut;
+                    statut = data.response.partage_rubrique;
+                    //console.log(statut);
+                    if (statut==1) {
+                      $('.loading_page_div').html('');
+                      $(".loading_page_div").append('<span class="glyphicon glyphicon-remove"></span><span class="text-success">Le fichier a été partagé avec succès!</span>');
+                      //$('.loading_page').fadeOut(2000);
+                      $(".glyphicon-remove").on('click', function(){
+                        $('.loading_page').fadeOut();
+                      });
+                      //à faire : changement de la valeur du bouton checkbox par la nouvelle valeur
+                      //à faire : coloration de la rubrique lors du partage ; décoloration dans le cas contraire
+                    }
+                  }
+                },
+                "json"
+              ); 
+              
+            })
+          });
+          //on ferme la fenêtre de choix du partage
+          $('.loading_page div .glyphicon-remove').on('click', function(){
+            $('.loading_page').fadeOut(function(){
+              $(this).remove();
+              //nous devons deselectionner le bouton de partage où l'identifiant correspond à rbId_rubrique
+              $('.rbId').each(function (index, element) {
+                //console.log($(element).val())
+                if ($(element).val()==rbId_rubrique) {
+                  var this_check = $(element).parent('.detail_rub').children('.list-group').children('.detail_action_all').children('.col-xs-3').children('.detail_action_allS');
+                  this_check.attr('unchecked');
+  
+                }
+              });
+            });
+          });          
+        }
+      });
       //algorithme de recheche de rubrique
       $('#recherche').addClass('recherche_rub').removeClass('recherche_doss').removeClass('recherche_doc');
       $('.recherche_rub').keyup(function() {
         var recherche =$.trim($(this).val());
+        
+        var vvvv = $('#vvvv').val();
         if (recherche.length>0) {
-          $.get('controller/main/ajax/controller_search.php',{mot_clef: recherche}, function(data) {
+          $.get('controller/main/ajax/controller_search.php',{mot_clef: recherche, section: vvvv}, function(data) {
             if (data==='Aucun resultat') {
               $('.result_search').hide();
               $('#resultat').html(data+' trouvé pour : <span class="text-danger">'+recherche+'<span>');
@@ -1010,4 +1113,28 @@ $(document).ready(function(){
   $('#span_gly2').click(function() {
     $('#gly').fadeOut();
   });
+  //fonction utile du programme
+  //fontion permettant de visualiser la liste des intitutions
+  function showAdministrations(rbId_rubrique) {
+    let tab = [];
+    let id_rubrique = rbId_rubrique;
+    $.get("controller/main/ajax/controller_show_administration.php", {token:'rhamses'},
+      function (data, textStatus, jqXHR) {
+        let nb_admin = data.response.length;
+        console.log(id_rubrique)
+        if (nb_admin>0) {
+          for (let i = 0; i < nb_admin; i++) {
+            const element = data.response[i];
+            //tab[i] = element;
+            if (element.nom_admin!=undefined) {
+              $('.forOneChoice').append('<div><input type="checkbox" name="insti'+i+'"> <span>'+element.nom_admin+'</span></div>');
+            }
+            if (element.nom_etab!=undefined) {
+              $('.forOneChoice').append('<div><input type="checkbox" name="insti'+i+'"> <span>'+element.nom_etab+'</span></div>');    
+            }
+        }
+      }
+    },"json"
+    );
+  }
 });

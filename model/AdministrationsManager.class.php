@@ -43,11 +43,14 @@ class AdministrationsManager
 		// Retourne la liste de toutes les statut.
 		$infos = array();
 		$q = $this->_db->query('SELECT * FROM administrations ORDER BY id_admin');
-		while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
-		{
-			$infos[] = new Administrations($donnees);
-		} 
-		return $infos;
+		if (!empty($q)) {
+			while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
+			{
+				$infos[] = new Administrations($donnees);
+			} 
+			return $infos;
+		}
+		else return array('reponse' => 'error get list', );
 	}
 	public function update(Administrations $administration)
 	{

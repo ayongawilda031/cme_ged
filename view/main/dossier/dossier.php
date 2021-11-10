@@ -1,7 +1,8 @@
-<?php 
+<?php
+session_start();
 include_once '../../../setting.php';
 include_once '../../../controller/Outils.class.php';
-$outil1 = new Outils($_GET);
+$outil1 = new Outils($_GET, $db);
 $rubrique = new RubriquesManager($db);
 
 $type_inst = $outil1->check_img($_GET)['groupe'];
@@ -17,7 +18,8 @@ else{
     $rubrique_list = $rubrique->getList();
 }
 
-if (!empty($rubrique_list)){ ?>
+if (!empty($rubrique_list)){
+    ?>
   <form  method="POST" class="form-horizontal connect_form">
         <!--Interface de connection-->
         <div class="connect_form_div">
@@ -46,9 +48,14 @@ if (!empty($rubrique_list)){ ?>
                         <option selected>Selectionner une rubrique</option>
                         <?php
                         foreach ($rubrique_list as $row) {
-                        ?>
-                        <option value="<?=$row->id_rubrique()?>" ><?=$row->nom_rubrique()?></option>
-                        <?php } ?>
+                            $visible_rubrique = (int)$row->visible_rubrique();
+                            if ($visible_rubrique==1 OR (isset($_SESSION['droit']) AND ($_SESSION['droit']=='superUser' OR $_SESSION['droit']=='admin1'))) {
+                            
+                                ?>
+                                <option value="<?=$row->id_rubrique()?>" ><?=$row->nom_rubrique()?></option>
+                                <?php
+                            }
+                        }?>
                         <option id="span3_42">....Ajouter une rubrique <span class="glyphicon glyphicon-plus text-info"></span></option>
                     </select>
                 </div>

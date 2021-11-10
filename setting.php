@@ -1,6 +1,7 @@
 <?php
 try{
-    $db = new PDO('mysql:host=localhost;dbname=numerixgab', 'root', '');
+	mb_internal_encoding('UTF-8');
+	$db = new PDO('mysql:host=localhost;dbname=numerixgab;charset=utf8mb4', 'root', '');
 }
 catch(Exception $e)
 {

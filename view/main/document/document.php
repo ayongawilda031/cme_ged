@@ -1,7 +1,8 @@
-<?php 
+<?php
+session_start();
 include_once '../../../setting.php';
 include_once '../../../controller/Outils.class.php';
-$outil1 = new Outils($_GET);
+$outil1 = new Outils($_GET, $db);
 $rubrique = new RubriquesManager($db);
 $dossier = new DossiersManager($db);
 
@@ -36,9 +37,13 @@ if (!empty($rubrique_list)){
                     <option selected>Selectionner une rubrique</option>
                     <?php
                     foreach ($rubrique_list as $row) {
-                    ?>
-                    <option class="select_rubrique" value="<?=$row->id_rubrique()?>" ><?=$row->nom_rubrique()?></option>
-                    <?php } ?>
+                        $visible_rubrique = (int)$row->visible_rubrique();
+                        if ($visible_rubrique==1 OR (isset($_SESSION['droit']) AND ($_SESSION['droit']=='superUser' OR $_SESSION['droit']=='admin1'))) {
+                            ?>
+                            <option class="select_rubrique" value="<?=$row->id_rubrique()?>" ><?=$row->nom_rubrique()?></option>
+                            <?php
+                        }
+                    } ?>
                     <option id="span3_4">....Ajouter une rubrique <span class="glyphicon glyphicon-plus text-info"></span></option>
                 </select>
             </div>
@@ -78,6 +83,9 @@ if (!empty($rubrique_list)){
               <!-- <div class="progress progress-striped active">
                   <div class="progress-bar" style="width: 0%;"></div>
               </div> -->
+            <!-- <div class="file-upload-wrapper">
+                <input type="file" id="input-file-now" class="file-upload" />
+            </div> -->
             <div class="form-group no_doss">
                 <div class="col-xs-12">
                     <button  type="submit" name="submit_connect" class="btn btn-warning" id="submit_connect">Importer les données</button>

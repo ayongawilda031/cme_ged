@@ -2,7 +2,7 @@
 session_start();
 include_once '../../setting.php';
 include_once '../Outils.class.php';
-$outil1 = new Outils($_POST);
+$outil1 = new Outils($_POST, $db);
 $format_post = new FormatForm;
 $donnees = $format_post->getForm($_POST);
 $donnees1 = $format_post->getForm($_FILES);

@@ -51,6 +51,7 @@ else if (array_key_exists('submit_connect', $donnees) AND array_key_exists('mail
                     $dirigMan = new DirigeantsManager($db);
                     $dirigeant = $dirigMan->get($id_dirig);
                     $_SESSION['fonction_personne']=$dirigeant->fonction_dirig();
+                    $_SESSION['droit']=$dirigeant->droit_dirig();
                     //on teste l'institution à ouvrir
                     $id_admin = $dirigeant->id_admin();
                     $id_etab = $dirigeant->id_etab();
@@ -80,12 +81,14 @@ else if (array_key_exists('submit_connect', $donnees) AND array_key_exists('mail
                 else{
                     if ($id_personne==1) {
                         $_SESSION['fonction_personne']='superUser';
+                        $_SESSION['droit']='superUser';
                         $_SESSION['institution'] = 'tout';
                         $_SESSION['id_inst'] = 'done';
                         $_SESSION['nom_inst']= 'all';
                     }
                     else{
-                        $_SESSION['fonction_personne']='exclu';
+                        $_SESSION['fonction_personne']='exclu'; 
+                        $_SESSION['droit']=null;
                         $_SESSION['institution'] = 'inexistant';
                         $_SESSION['id_inst'] = null;
                         $_SESSION['nom_inst']= null;

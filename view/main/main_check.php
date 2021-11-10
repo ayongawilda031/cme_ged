@@ -25,14 +25,14 @@
 
                         ?>
                         <a class="bbOp1" href="index.php?page=service&section=INS">
-                            <img src="assets/img/insab.png" alt="insab">
+                            <img src="assets/img/INS.png" alt="insab">
                         </a>
                         <?php
                     }
                     if (($_SESSION['institution'] == 'etablissements' OR $_SESSION['institution'] == 'tout') AND ($_SESSION['id_inst'] == 4 OR $_SESSION['id_inst'] == 'done')) {
                     ?>
                         <a class="bbOp1" href="index.php?page=service&section=FS">
-                            <img src="assets/img/faculte.png" alt="fac">
+                            <img src="assets/img/FS.png" alt="fac">
                         </a>
                         <?php
                     }

@@ -1,7 +1,7 @@
 <?php
   include_once '../../../setting.php';
   include_once '../../../controller/Outils.class.php';
-  $outil1 = new Outils($_GET);
+  $outil1 = new Outils($_GET, $db);
   $personne = new PersonnesManager($db);
   $dirigman = new DirigeantsManager($db);
   $roleMan = new RoleManager($db);
@@ -32,10 +32,15 @@
   //var_dump($id_inst, $groupe);
   //on teste s'il ya au moins une fonction de libre
 ?>
-<div class="bg-info alert_show" style="border-radius: 4px;margin-bottom: 15px; padding: 15px;">
+<div class="bg-primary alert_show" style="border-radius: 4px;margin-bottom: 15px; padding: 15px;">
   <span>Voulez-vous ajouter un employer?</span>
   <button class="btn btn-danger" id="btn_no">Non</button>
-  <button class="btn btn-info" id="btn_yes">Oui</button>
+  <button class="btn btn-success" id="btn_yes">Oui</button>
+</div>
+<div class="bg-primary alrt_poste" style="border-radius: 4px;margin-bottom: 15px; padding: 15px;">
+  <span>Voulez-vous ajouter un poste?</span>
+  <button class="btn btn-danger" id="btn_poste_no">Non</button>
+  <button class="btn btn-success" id="btn_poste_yes">Oui</button>
 </div>
 <hr>
 <div id="aj_emp">
@@ -112,7 +117,7 @@
   <?php } ?>
 </div>
 <hr>
-<div class="panel panel-info hide_pan">
+<div class="panel panel-primary hide_pan">
   <!-- Default panel contents -->
   <div class="panel-heading" style="font-size: 20px;">Liste des employés</div>
   <!-- Table -->

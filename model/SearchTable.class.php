@@ -15,12 +15,12 @@ class SearchTable
 		if ($cond!=null AND $cond_index!=null) {
 			$sql = "SELECT $champ FROM $table WHERE $champ like :mot_cle AND $cond=:cond_index";
 			$q = $this->_db->prepare($sql);
-			$donnees=array('mot_cle'=>$mot_cle.'%', 'cond_index'=>$cond_index);
+			$donnees=array('mot_cle'=>'%'.$mot_cle.'%', 'cond_index'=>$cond_index);
 		}
 		else{
 			$sql = "SELECT $champ FROM $table WHERE $champ like :mot_cle";
 			$q = $this->_db->prepare($sql);
-			$donnees=array('mot_cle'=>$mot_cle.'%');
+			$donnees=array('mot_cle'=>'%'.$mot_cle.'%');
 		}
 		// Exécution de la requête.
 		$q->execute($donnees);
@@ -35,7 +35,7 @@ class SearchTable
 		}
 		else{
 			return 'Aucun resultat';
-		}/**/
+		}
 	}
 	public function setDb(PDO $db)
 	{

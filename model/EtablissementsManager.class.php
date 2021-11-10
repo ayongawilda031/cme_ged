@@ -42,11 +42,14 @@ class EtablissementsManager
 		// Retourne la liste de toutes les statut.
 		$infos = array();
 		$q = $this->_db->query('SELECT * FROM etablissements ORDER BY id_etab');
-		while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
-		{
-			$infos[] = new Etablissements($donnees);
-		} 
-		return $infos;
+		if (!empty($q)) {
+			while ($donnees = $q->fetch(PDO::FETCH_ASSOC))
+			{
+				$infos[] = new Etablissements($donnees);
+			} 
+			return $infos;
+		}
+		else return array('reponse' => 'error get list', );
 	}
 	public function update(Etablissements $etablissement)
 	{
