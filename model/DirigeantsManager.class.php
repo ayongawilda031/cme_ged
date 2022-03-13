@@ -104,6 +104,20 @@ class DirigeantsManager
 		} 
 		return $infos;
 	}
+	
+	public function get_Testposte($poste)
+	{
+		// Exécute une requête de type SELECT avec une clause WHERE, et retourne un objet sessions.
+		$req = $this->_db->prepare("SELECT * FROM dirigeants WHERE fonction_dirig=?");
+		$req->execute([$poste]);
+		$donnees1 = $req->fetch(PDO::FETCH_ASSOC);
+		if (empty($donnees1)) {
+			return 'Error data';
+		}
+		else{
+			return new Personnes($donnees1);
+		}
+	}
 	public function update(Dirigeants $dirigeant)
 	{
 		// Prépare une requête de dep UPDATE.

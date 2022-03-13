@@ -106,7 +106,7 @@ $(document).ready(function(){
         /*script pour cacher ou afficher le personnel*/
         $('#btn_yes').click(function(event) {
           $('#aj_emp').fadeIn(function() {
-            $('.hide_pan').fadeOut();
+            $('.hide_pan, #aj_poste').fadeOut();
             $('.form-control').keyup(function(event) {
               $(this).removeClass('has_error').next('.password_erreur, .other_erreur').text('');
             });
@@ -296,8 +296,56 @@ $(document).ready(function(){
           });
         });
         $('#btn_no').click(function(event) {
-          $('#aj_emp').fadeOut(function() {
+          $('#aj_emp, #aj_poste').fadeOut(function() {
             $('.hide_pan').fadeIn();
+          });
+        });
+        //script permettant d'ajouter un poste
+        $('#btn_poste_yes').on('click', function(){
+          $('#aj_poste').css('display','block');
+          $('#aj_emp, .hide_pan').fadeOut();
+          //lorsqu'on clique sur l'ajout du poste
+          $('#submit_addPost').on('click', function(event){
+            var fonction_poste = $('#fonction_poste').val().trim();
+            var droit_poste = $('#droit_poste').val().trim();
+            var structure = $('#structure').val().trim();
+            var grade_poste = $('#grade_poste').val().trim();
+            var errorMsg = $(this).parent('.col-sm-12').parent('.form-group').parent('#connect_divGes1').children('#div_posst').children('.col-sm-12').children('.other_erreur');
+
+            if (fonction_poste!='' && droit_poste!='' && grade_poste!='' && structure!='' && fonction_poste.length>1) {
+              errorMsg.html('');
+              //alert(fonction_poste+' '+droit_poste+' '+structure);
+              $('#fonction_poste').removeClass('has_error');
+              $.post("controller/main/ajax/controller_addPost.php",
+                {fonction_poste : fonction_poste, droit_poste : droit_poste, structure : structure, grade_poste : grade_poste},
+                function (data, textStatus, jqXHR) {
+                  if (data.msg==='Le poste a ete ajoute avec succes') {
+                    $('#addSmsEmp').fadeIn().text(data.msg).fadeOut(6000);
+                    $('.glyphicon-hand-left, .icc').removeClass('zoomInDown');
+                    $('.main_inside').css('background-color', 'rgba(255,255,255,0.7)');
+                    $('.main_row3, .main_row4, .main_row5, .main_row6, .main_row7').hide();
+                    $('.pagi_right span, .retour_menu').fadeOut();
+                    $('.pagi_left span').fadeIn();
+                    $('.main_row2').fadeOut(function(){
+                       $('.main_row1').css({
+                        'left': '0',
+                        'transition':'5s'
+                      }).fadeIn(); 
+                    }).removeClass('main_change1').addClass('main_change2, animated, bounceOutRight');
+                  }
+                  else{
+                    $('#fonction_poste').addClass('has_error');
+                    errorMsg.html(data.msg);
+                  }
+                },
+                "json"
+              );
+            }
+            else{
+              errorMsg.text('Veuillez entrer un poste valide');
+              $('#fonction_poste').addClass('has_error');
+            }
+            event.preventDefault();
           });
         });
         
@@ -308,7 +356,7 @@ $(document).ready(function(){
           var rdCensure=$(this).val();
           //alert(rdId_personne);
           $('.main_row7').prepend('<div class="loading_page"><div class="text-danger">Votre requête est en cours de chargement....</div></div>');
-          $.post("controller/main/ajax/controllerCensure", {id_personne:rdId_personne, censure:rdCensure},
+          $.post("controller/main/ajax/controllerCensure.php", {id_personne:rdId_personne, censure:rdCensure},
             function (data, textStatus, jqXHR) {
               if (data.response=="success") {
                 var sms_censure='';

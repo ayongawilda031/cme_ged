@@ -216,6 +216,17 @@ body{
         background : #fff;
     }
 }
+#id_emp
+{
+    display: none;
+}
+#aj_poste{
+    display: none;
+}
+.divBtn_check{
+    display: flex;
+    justify-content: space-between;
+}
 //interface explorateur
 .detail_action_all{
     margin-left: 0 !important;

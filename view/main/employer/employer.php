@@ -1,4 +1,5 @@
 <?php
+  session_start();
   include_once '../../../setting.php';
   include_once '../../../controller/Outils.class.php';
   $outil1 = new Outils($_GET, $db);
@@ -24,25 +25,29 @@
     //on recupère la ligne de la table role correspondant à l'id_dirig
     $role1=$roleMan->get($id_dirig);
     //var_dump($role1);
-    if ($role1!='vide') {
-      $test = true;
+    if ($role1=='vide') {
+      $test = false;
+      break;
     }
-    else $test = false;
+    else $test = true;
   } 
   //var_dump($id_inst, $groupe);
   //on teste s'il ya au moins une fonction de libre
 ?>
-<div class="bg-primary alert_show" style="border-radius: 4px;margin-bottom: 15px; padding: 15px;">
-  <span>Voulez-vous ajouter un employer?</span>
-  <button class="btn btn-danger" id="btn_no">Non</button>
-  <button class="btn btn-success" id="btn_yes">Oui</button>
-</div>
-<div class="bg-primary alrt_poste" style="border-radius: 4px;margin-bottom: 15px; padding: 15px;">
-  <span>Voulez-vous ajouter un poste?</span>
-  <button class="btn btn-danger" id="btn_poste_no">Non</button>
-  <button class="btn btn-success" id="btn_poste_yes">Oui</button>
+<div class="divBtn_check">
+  <div class="bg-primary alert_show" style="border-radius: 4px;margin-bottom: 15px; padding: 15px;">
+    <span>Voulez-vous ajouter un employer?</span>
+    <button class="btn btn-danger" id="btn_no">Non</button>
+    <button class="btn btn-success" id="btn_yes">Oui</button>
+  </div>
+  <div class="bg-primary alrt_poste" style="border-radius: 4px;margin-bottom: 15px; padding: 15px;">
+    <span>Voulez-vous ajouter un poste?</span>
+    <button class="btn btn-danger" id="btn_poste_no">Non</button>
+    <button class="btn btn-success" id="btn_poste_yes">Oui</button>
+  </div>
 </div>
 <hr>
+<!-- Ajout d'employer -->
 <div id="aj_emp">
   <?php if ($test == false) {?>
   <form method="POST" class="form-horizontal" id="emp_formul">
@@ -115,6 +120,49 @@
   <?php }else{ ?>
     <h2 class="text-danger">Aucun poste n'est disponible. Vous ne pouvez pas ajouter un nouvel employé!</h2>
   <?php } ?>
+</div>
+<!-- Ajout de poste -->
+<div id="aj_poste">
+  <form method="POST" class="form-horizontal" id="post_formul">
+    <!--Interface d'ajout d'employés'-->
+    <div id="connect_divGes1">
+      <h1 class="text_white_shadow">Ajouter un poste</h1>
+      <div class="form-group" id="div_posst">
+          <div class="col-sm-12">
+              <input type="text" name="fonction_poste" class="form-control control_border" id="fonction_poste" placeholder="Entrer le poste" required>
+              <label class="text-danger other_erreur"></label>
+          </div>
+      </div>
+      <div class="form-group">
+        <div class="col-sm-12">
+            <select id="droit_poste" name="droit_poste" class="form-control">
+                <option selected autofocus value="admin1">admin1</option>
+                <option value="admin2">admin2</option>
+            </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="col-sm-12">
+            <select id="grade_poste" name="grade_poste" class="form-control">
+                <option selected autofocus value="Docteur">Docteur</option>
+                <option value="Licence">Licence</option>
+                <option value="Professeur">Professeur</option>
+                <option value="Ingénieur">Ingénieur</option>
+            </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="col-sm-12">
+          <input type="text" name="structure" class="form-control control_border" id="structure" value="<?=$_GET['section']?>" disabled>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="col-sm-12">
+          <input  type="submit" name="submit_addPost" class="btn btn-info" id="submit_addPost" value="Ajouter">
+        </div>
+      </div>
+    </div>
+  </form>
 </div>
 <hr>
 <div class="panel panel-primary hide_pan">

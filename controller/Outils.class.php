@@ -53,6 +53,23 @@ class Outils
 		$etab_admin = array_merge($etab_auth, $admin_auth);
 		return $etab_admin;
 	}
+	//definition des methodes permettant de recupérer les nom, le sigle et identifiants des administrations et des établissements
+	public function etab_admin_all():array
+	{
+		$etab = $this->_etab->getList();
+		$admin = $this->_admin->getList();
+		$etab_auth = array();
+		$admin_auth = array();
+		$etab_admin = array();
+		for ($i=0; $i < count($etab); $i++) { 
+			$etab_auth[$etab[$i]->sub_etab()] = $etab[$i]->nom_etab();
+		}
+		for ($j=0; $j < count($admin); $j++) { 
+			$admin_auth[$admin[$j]->sub_admin()] = $admin[$j]->nom_admin();
+		}
+		$etab_admin = array_merge($etab_auth, $admin_auth);
+		return $etab_admin;
+	}
 	public function etab_img():array
 	{
 		$etab = $this->_etab->getList();

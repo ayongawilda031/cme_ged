@@ -64,12 +64,20 @@ else if (array_key_exists('submit_connect', $donnees) AND array_key_exists('mail
                         $_SESSION['nom_inst']= $instiRecup->sub_etab();
                     }
                     else if (is_null($id_dep)) {
-                        $_SESSION['institution'] = 'administrations';
-                        $_SESSION['id_inst'] = $id_admin;
-                        //on recupère le nom de l'administration
-                        $admin = new AdministrationsManager($db);
-                        $instiRecup = $admin->get($_SESSION['id_inst']);
-                        $_SESSION['nom_inst']= $instiRecup->sub_admin();
+                        //on teste si la personne dans l'institution possède des droits superUser
+                        if ($_SESSION['droit']=='superUser') {
+                            $_SESSION['institution'] = 'tout';
+                            $_SESSION['id_inst'] = 'done';
+                            $_SESSION['nom_inst']= 'all';
+                        } 
+                        else {
+                            $_SESSION['institution'] = 'administrations';
+                            $_SESSION['id_inst'] = $id_admin;
+                            //on recupère le nom de l'administration
+                            $admin = new AdministrationsManager($db);
+                            $instiRecup = $admin->get($_SESSION['id_inst']);
+                            $_SESSION['nom_inst']= $instiRecup->sub_admin();                            
+                        }
 
                     }
                     else {
