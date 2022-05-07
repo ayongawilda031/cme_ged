@@ -26,6 +26,19 @@ body{
 }
 .main{
     background-color: rgba(21, 42, 64, 0.8);
+    h2{
+        color: rgb(21, 42, 64);
+        background: white;
+        text-align: center;
+    }
+    .text-danger{
+        color: #e7ec64;
+    }
+    .brand_connect{
+        background: url(../img/USTM.gif) no-repeat;
+        background-size: contain;
+        height: 220px;
+    }
 }
 .main_inside{
     color: $colorText2;
@@ -231,4 +244,7 @@ body{
 .detail_action_all{
     margin-left: 0 !important;
     margin-right: 0 !important;
+}
+#gly{
+    background: #33669970;
 }

@@ -87,7 +87,7 @@ class Rubriques
 	public function setVisible_rubrique($visible_rubrique)
 	{
 		// On vérifie ensuite si ce nombre est bien strictementpositif.
-		if ($visible_rubrique > 0)
+		if ($visible_rubrique >= 0)
 		{
 			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
 			$this->_visible_rubrique = $visible_rubrique;
@@ -96,7 +96,7 @@ class Rubriques
 	public function setPartage_rubrique($partage_rubrique)
 	{
 		// On vérifie ensuite si ce nombre est bien strictementpositif.
-		if ($partage_rubrique > 0)
+		if ($partage_rubrique >= 0)
 		{
 			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
 			$this->_partage_rubrique = $partage_rubrique;

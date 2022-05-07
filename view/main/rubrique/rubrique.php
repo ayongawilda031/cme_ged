@@ -11,18 +11,23 @@ $type_inst = $outil1->check_img($_GET)['groupe'];
 $id_inst = $outil1->check_img($_GET)['id_recup'];
 if ($type_inst == 'institution') {
     $rubrique_list = $rubrique->getListById($id_inst, null);
+    $ss_name = 'id_admin';
 }
 else if ($type_inst == 'etablissement') {
     $rubrique_list = $rubrique->getListById(null, $id_inst);
+    $ss_name = 'id_etab';
 }
 else{
     $rubrique_list = $rubrique->getList();
+    $ss_name = '';
 } 
 
 //var_dump($_GET, $id_inst, $type_inst, $rubrique_list);
+//var_dump($outil1->section());
 ?>
 <!-- Liste des rubriques -->
 <div class="panel-heading explo_rub_liT">Liste de rubriques</div>
+<input type="hidden" name="<?=$ss_name?>" id='ss_name' value="<?=$id_inst?>" rham="<?=$outil1->section()?>">
 <div class="panel-body text-muted explo_rub_li">
     <p id="resultat"></p>
 

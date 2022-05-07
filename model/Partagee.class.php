@@ -1,14 +1,14 @@
 <?php
 /**
- * classe des roles
+ * classe des partages entre institutions
  */
-class Role
+class Partagee
 {	
 	private $_id_etab;
 	private $_id_admin;
 	private $_id_rubrique;
 	private $_created_at;	
-	private $_delete_at;
+	private $_deleted_at;
 	public function __construct(array $donnees)
 	{
 		foreach ($donnees as $key => $value)
@@ -34,29 +34,21 @@ class Role
 	public function created_at(){
 		return $this->_created_at;
 	}
-	public function delete_at(){
-		return $this->_delete_at;
+	public function deleted_at(){
+		return $this->_deleted_at;
 	}
 	//definition des setters
 	public function setId_etab($id_etab)
 	{
 		$id_etab = (int) $id_etab;
-		// On vérifie ensuite si ce nombre est bien strictementpositif.
-		if ($id_etab > 0)
-		{
-			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
-			$this->_id_etab = $id_etab;
-		}
+		// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
+		$this->_id_etab = $id_etab;
 	}
 	public function setId_admin($id_admin)
 	{
 		$id_admin = (int) $id_admin;
-		// On vérifie ensuite si ce nombre est bien strictementpositif.
-		if ($id_admin > 0)
-		{
-			// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
-			$this->_id_admin = $id_admin;
-		}
+		// Si c'est le cas, c'est tout bon, on assigne la valeur àl'attribut correspondant.
+		$this->_id_admin = $id_admin;
 	}
 	public function setId_rubrique($id_rubrique)
 	{
@@ -76,12 +68,12 @@ class Role
 			$this->_created_at = $created_at;
 		}
 	}
-	public function setDelete_at($delete_at)
+	public function setDeleted_at($deleted_at)
 	{
 		// On vérifie qu'il s'agit bien d'une chaîne de caractères.
-		if (is_string($delete_at))
+		if (is_string($deleted_at))
 		{
-			$this->_delete_at = $delete_at;
+			$this->_deleted_at = $deleted_at;
 		}
 	}
 }

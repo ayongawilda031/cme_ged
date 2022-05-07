@@ -3,7 +3,7 @@
         <?php
         if (isset($_SESSION['gly']) AND $_SESSION['gly']!='') {
             ?>
-            <div class="col-xs-12 bg-danger" id="gly">
+            <div class="col-xs-12" id="gly">
               <span class="text-danger" id="span_gly1"><?=$_SESSION['gly']?></span>
               <span class="glyphicon glyphicon-arrow-right text-info" id="span_gly2" style="font-size: 20px;"></span>
             </div>

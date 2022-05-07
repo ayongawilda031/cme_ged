@@ -445,104 +445,8 @@ $(document).ready(function(){
 
       });
       //algo pour le partage de la rubrique
-      $(".detail_action_allS").on('click', function(){
-        var rbPartage = $(this).val();
-        var rbIduser = $(this).parent('.col-xs-3').children('.rbIduser').val();
-        var rbId_rubrique = $(this).parent('.col-xs-3').parent('.detail_action_all').parent('.list-group').parent('.detail_rub').children('.rbId').val();
-        //alert('id_rubrique = '+rbId_rubrique+' Statut du partage = '+rbVisible+' id_user= '+rbIduser);
-        //on test si la rubrique à déjà été partagé
-        if (rbPartage==1) {
-          console.log(rbPartage);  
-          $('.main_row6').prepend('\
-            <div class="loading_page">\
-              <div class="text-mute loading_page_div">\
-                <span class="glyphicon glyphicon-remove"></span>\
-                <h3 class="text-danger">Voulez-vous annuler le partage de la rubrique ?</h3>\
-                <button class="btn btn-danger">Oui je le veux !</button>\
-              </div>\
-            </div>\
-          '); 
-          //on ferme la fenêtre d'annulation du partage de la rubrique
-          $('.loading_page div .glyphicon-remove').on('click', function(){
-            $('.loading_page').fadeOut(function(){
-              $(this).remove();
-              //nous devons deselectionner le bouton de partage où l'identifiant correspond à rbId_rubrique
-              /* $('.rbId').each(function (index, element) {
-                //console.log($(element).val())
-                if ($(element).val()==rbId_rubrique) {
-                  var this_check = $(element).parent('.detail_rub').children('.list-group').children('.detail_action_all').children('.col-xs-3').children('.detail_action_allS');
-                  this_check.attr('unchecked');
-  
-                }
-              }); */
-            });
-          });        
-        } else {
-          $('.main_row6').prepend('\
-            <div class="loading_page">\
-              <div class="text-mute loading_page_div">\
-                <span class="glyphicon glyphicon-remove"></span>\
-                <h3 class="text-info">Veuillez choisir les options de partage :</h3>\
-                <div class="loading_step"><span class="glyphicon glyphicon-globe"></span> <span>Partager avec tout le monde</span> <input type="radio" name="shareFor" class="shareForAll"></div>\
-                <div class="loading_step"><span class="glyphicon glyphicon-tower"></span> <span>Partager une administration</span> <input type="radio" name="shareFor" class="shareForOne"></div>\
-                <div class="loading_step forOneChoice hide">\
-                  <h3>Ici figurent la liste des établissements avec qui partagés</h3>\
-                </div>\
-                <button class="btn btn-info">PARTAGER</button>\
-              </div>\
-            </div>\
-          ');
-          //affichage des details de partage à une administration
-          $('.shareForOne').on('click', function () {
-            $('.forOneChoice').removeClass('hide');
-            //on affiche les institutions
-            showAdministrations(rbId_rubrique);
-          });
-          $('.shareForAll').on('click', function () {
-            $('.forOneChoice').addClass('hide');
-            $('.forOneChoice div').remove();
-            $('.loading_page_div button').on('click',function() {
-              //on demarre une requette AJAX permettant de partager la rubrique sur toute la plateforme
-              $.post("controller/main/ajax/controller_share.php", {share:'all', id_rubrique:rbId_rubrique},
-                function (data, textStatus, jqXHR) {
-                  if(data.response!='error'){
-                    let statut;
-                    statut = data.response.partage_rubrique;
-                    //console.log(statut);
-                    if (statut==1) {
-                      $('.loading_page_div').html('');
-                      $(".loading_page_div").append('<span class="glyphicon glyphicon-remove"></span><span class="text-success">Le fichier a été partagé avec succès!</span>');
-                      //$('.loading_page').fadeOut(2000);
-                      $(".glyphicon-remove").on('click', function(){
-                        $('.loading_page').fadeOut();
-                      });
-                      //à faire : changement de la valeur du bouton checkbox par la nouvelle valeur
-                      //à faire : coloration de la rubrique lors du partage ; décoloration dans le cas contraire
-                    }
-                  }
-                },
-                "json"
-              ); 
-              
-            })
-          });
-          //on ferme la fenêtre de choix du partage
-          $('.loading_page div .glyphicon-remove').on('click', function(){
-            $('.loading_page').fadeOut(function(){
-              $(this).remove();
-              //nous devons deselectionner le bouton de partage où l'identifiant correspond à rbId_rubrique
-              $('.rbId').each(function (index, element) {
-                //console.log($(element).val())
-                if ($(element).val()==rbId_rubrique) {
-                  var this_check = $(element).parent('.detail_rub').children('.list-group').children('.detail_action_all').children('.col-xs-3').children('.detail_action_allS');
-                  this_check.attr('unchecked');
-  
-                }
-              });
-            });
-          });          
-        }
-      });
+      partage_avance();
+      
       //algorithme de recheche de rubrique
       $('#recherche').addClass('recherche_rub').removeClass('recherche_doss').removeClass('recherche_doc');
       $('.recherche_rub').keyup(function() {
@@ -1161,28 +1065,345 @@ $(document).ready(function(){
   $('#span_gly2').click(function() {
     $('#gly').fadeOut();
   });
-  //fonction utile du programme
-  //fontion permettant de visualiser la liste des intitutions
-  function showAdministrations(rbId_rubrique) {
-    let tab = [];
-    let id_rubrique = rbId_rubrique;
-    $.get("controller/main/ajax/controller_show_administration.php", {token:'rhamses'},
-      function (data, textStatus, jqXHR) {
-        let nb_admin = data.response.length;
-        console.log(id_rubrique)
-        if (nb_admin>0) {
-          for (let i = 0; i < nb_admin; i++) {
-            const element = data.response[i];
-            //tab[i] = element;
-            if (element.nom_admin!=undefined) {
-              $('.forOneChoice').append('<div><input type="checkbox" name="insti'+i+'"> <span>'+element.nom_admin+'</span></div>');
-            }
-            if (element.nom_etab!=undefined) {
-              $('.forOneChoice').append('<div><input type="checkbox" name="insti'+i+'"> <span>'+element.nom_etab+'</span></div>');    
-            }
+});
+//fonction utile du programme
+//fontion permettant de visualiser la liste des intitutions
+function showAdministrations(rbId_rubrique) {
+  let tab = [];
+  let id_rubrique = rbId_rubrique;
+  //on recupère l'id de l'institution
+  let ss_name = parseInt($('#ss_name').val());
+  let ss_name_value = $('#ss_name').attr('name');
+  let ss_rham = $('#ss_name').attr('rham');
+  let tab_ss = {};
+  tab_ss[ss_name_value]=ss_name;
+  //console.log(ss_name_value,ss_name)
+  $.get("controller/main/ajax/controller_show_administration.php", {token:'rhamses'},
+    function (data, textStatus, jqXHR) {
+      let nb_admin = data.response.length;
+      let submit_share = $('.loading_page_div button');
+      //console.log(id_rubrique, data.response)
+      if (nb_admin>0) {
+        for (let i = 0; i < nb_admin; i++) {
+          let element = data.response[i];
+          //console.log(element);
+          //tab[i] = element;
+          if (element.nom_admin!=undefined && element.sub_admin!=ss_rham) {
+            $('.forOneChoice').append('<div><input class="forOneChoice_input" type="checkbox" value="'+element.id_admin+'" name="id_admin"> <span>'+element.nom_admin+'</span></div>');
+          }
+          if (element.nom_etab!=undefined && element.sub_etab!=ss_rham) {
+            $('.forOneChoice').append('<div><input class="forOneChoice_input" type="checkbox" value="'+element.id_etab+'" name="id_etab"> <span>'+element.nom_etab+'</span></div>');    
+          }
         }
+        let input_share = $('.forOneChoice_input');
+        submit_share.on('click', function() {
+          //alert('ok')
+          let tab_share = {}, i=0;
+          input_share.each(function (index, element) {
+            // element == this
+             if ($(this).is(':checked')) {
+              tab_share[i]={
+                idName : $(this).attr('name'),
+                idValue : $(this).val()
+              };
+              i++;
+            } /**/
+            
+          });
+          //var nb_check = Object.values(tab_share).length;
+          //console.log(tab_share[0], nb_check)
+          //on demarre la requête qui permet de faire le partage avec une ou plusieurs administration
+          $.post("controller/main/ajax/controller_share.php", {share_any:tab_share, id_rubrique:id_rubrique, id_inst:tab_ss},
+            function (data, textStatus, jqXHR) {
+              //console.log(data.response)
+              if (data.response!='error') {
+                //console.log('Partage réussi avec '+data.response.length+' institutions');
+                //console.log(statut);
+                //on teste si le partage ne s'est pas effectués avec toutes les administrations
+                if (data.response.length>=1) {
+                  $('.loading_page_div').html('');
+                  //on teste si le partage s'est effectué correctement avec une institution
+                  if (data.response.length==1) {
+                    $(".loading_page_div").append('<span class="glyphicon glyphicon-remove"></span><span class="text-success">Le fichier a été partagé avec succès avec une institution!</span>');
+                    //on affiche la notification de partage en dessous des cases à cocher
+                    $('.rbId').each(function (index, element) {
+                      // element == this
+                      if ($(this).val()==data.response[0].id_rubrique) {
+                        $(this).parent('.detail_rub')
+                               .children('ul')
+                               .append('\
+                                <li class="list-group-item text-muted">\
+                            <span class="traite_explo_span">Rubrique partagée avec :</span>\
+                            <span>'+data.response.length+' institution</span>\
+                               ');
+                      }
+                      
+                    });
+                  }
+                  //on teste si le partage s'est effectué correctement plus d'une institution mais pas toutes
+                  if (data.response.length>1) {
+                    $(".loading_page_div").append('<span class="glyphicon glyphicon-remove"></span><span class="text-success">Le fichier a été partagé avec succès avec '+data.response.length+' institutions!</span>');
+                    //on affiche la notification de partage en dessous des cases à cocher
+                    $('.rbId').each(function (index, element) {
+                      // element == this
+                      if ($(this).val()==data.response[0].id_rubrique) {
+                        $(this).parent('.detail_rub')
+                               .children('ul')
+                               .append('\
+                                <li class="list-group-item text-muted">\
+                            <span class="traite_explo_span">Rubrique partagée avec :</span>\
+                            <span>'+data.response.length+' institutions</span>\
+                               ');
+                      }
+                    });
+                  }
+                  //$('.loading_page').fadeOut(2000);
+                  $(".glyphicon-remove").on('click', function(){
+                    $('.loading_page').fadeOut();
+                  });
+                  //à faire : changement de la valeur du bouton checkbox par la nouvelle valeur
+                  //à faire : coloration de la rubrique lors du partage ; décoloration dans le cas contraire
+                  
+        
+                }
+                else if(data.response.length==undefined){
+                  let statut;
+                  statut = data.response.partage_rubrique;
+                  //console.log(statut);
+                  if (statut==1) {
+                    $('.loading_page_div').html('');
+                    $(".loading_page_div").append('<span class="glyphicon glyphicon-remove"></span><span class="text-success">Le fichier a été partagé avec succès avec toutes les institutions!</span>');
+                     //on affiche la notification de partage en dessous des cases à cocher
+                     $('.rbId').each(function (index, element) {
+                      // element == this
+                      if ($(this).val()==data.response.id_rubrique) {
+                        //on supprime la notification précédente
+                        $(this).parent('.detail_rub')
+                               .children('ul')
+                               .children('.count_shr')
+                               .remove();
+
+                        $(this).parent('.detail_rub')
+                               .children('ul')
+                               .append('\
+                                <li class="list-group-item text-muted count_shr">\
+                            <span class="traite_explo_span">Rubrique partagée avec :</span>\
+                            <span>toutes les institutions</span>\
+                               ');
+                        $(this).parent('.detail_rub')
+                               .children('ul')
+                               .children('.detail_action_all')
+                               .children('.col-xs-3')
+                               .children('.detail_action_allS')
+                               .val(1)
+                      }
+                      $(this).parent('.detail_rub')
+                             .children('ul')
+                             .children('.detail_action_all')
+                             .children('.col-xs-3')
+                             .children('.detail_action_allS')
+                             .on('click', function() {
+                               if ($(this).val()==0) {
+                                partage_avance();
+                               }
+                               else{
+                                annule_partage(data.response.id_rubrique);
+                                //$(this).val(0);
+                               }
+                             });
+                    });
+                    //$('.loading_page').fadeOut(2000);
+                    $(".glyphicon-remove").on('click', function(){
+                      $('.loading_page').fadeOut();
+                    });
+                    //à faire : changement de la valeur du bouton checkbox par la nouvelle valeur
+                    //à faire : coloration de la rubrique lors du partage ; décoloration dans le cas contraire
+                    
+
+  
+                  }
+                }
+              }
+              else {
+                console.log('Partage non réussi');
+              }
+            },
+            "json"
+          );
+
+        });
       }
     },"json"
-    );
-  }
-});
+  );
+}
+//fonction permettant de partager à toutes les administrations
+function all_share(rbId_rubrique) {
+  $.post("controller/main/ajax/controller_share.php", {share:'all', id_rubrique:rbId_rubrique},
+    function (data, textStatus, jqXHR) {
+      if(data.response!='error'){
+        let statut;
+        statut = data.response.partage_rubrique;
+        //console.log(statut);
+        if (statut==1) {
+          $('.loading_page_div').html('');
+          $(".loading_page_div").append('<span class="glyphicon glyphicon-remove"></span><span class="text-success">Le fichier a été partagé avec succès avec toutes les institutions!</span>');
+          //$('.loading_page').fadeOut(2000);
+          $(".glyphicon-remove").on('click', function(){
+            $('.loading_page').fadeOut();
+          });
+          //à faire : changement de la valeur du bouton checkbox par la nouvelle valeur
+          //à faire : coloration de la rubrique lors du partage ; décoloration dans le cas contraire
+          
+
+        }
+      }
+    },
+    "json"
+  ); 
+}
+//fonction permettant d'annuler le partage d'une rubrique à tous les établissements
+function all_remove_share (rbId_rubrique) {
+  $.post("controller/main/ajax/controller_share.php", {share:'all_remove', id_rubrique:rbId_rubrique},
+    function (data, textStatus, jqXHR) {
+      //console.log(data)
+      if(data.response!='error' && data.response!='already share'){
+        let statut;
+        statut = data.response.partage_rubrique;
+        //console.log(statut);
+        if (statut==0) {
+          $('.loading_page_div').html('');
+          $(".loading_page_div").append('<span class="glyphicon glyphicon-remove"></span><span class="text-danger">Le partage du fichier a été annulé avec succès!</span>');
+          //$('.loading_page').fadeOut(2000);
+          $(".glyphicon-remove").on('click', function(){
+            $('.loading_page').fadeOut();
+          });
+          //à faire : changement de la valeur du bouton checkbox par la nouvelle valeur
+          //à faire : coloration de la rubrique lors du partage ; décoloration dans le cas contraire
+          
+          //on supprime la notification de partage
+          $('.rbId').each(function (index, element) {
+            // element == this
+            if ($(this).val()==data.response.id_rubrique) {
+              $(this).parent('.detail_rub')
+                     .children('ul')
+                     .children('.count_shr')
+                     .remove();
+              //on change la valeur du statut de partage sur l'interface
+              $(this).parent('.detail_rub')
+              .children('ul')
+              .children('.detail_action_all')
+              .children('.col-xs-3')
+              .children('.detail_action_allS')
+              .val(0)
+            }
+          });
+          
+        }
+      }
+      else if(data.response=='already share'){
+        console.log(data.response)
+        partage_avance()
+      }
+    },
+    "json"
+  );
+}
+//fonction permettant de gérer la procédure d'annulation de partage de rubriques
+function annule_partage(rbId_rubrique) {
+  $('.main_row6 .loading_page').remove();
+  $('.main_row6').prepend('\
+            <div class="loading_page">\
+              <div class="text-mute loading_page_div">\
+                <span class="glyphicon glyphicon-remove"></span>\
+                <h3 class="text-danger">Voulez-vous annuler le partage de la rubrique ?</h3>\
+                <button class="btn btn-danger" id="loading_page_div_rmv">Oui je le veux !</button>\
+              </div>\
+            </div>\
+          '); 
+          //on ferme la fenêtre d'annulation du partage de la rubrique
+          $('.loading_page div .glyphicon-remove').on('click', function(){
+            $('.loading_page').fadeOut(function(){
+              $(this).remove();
+              //nous devons deselectionner le bouton de partage où l'identifiant correspond à rbId_rubrique
+              /* $('.rbId').each(function (index, element) {
+                //console.log($(element).val())
+                if ($(element).val()==rbId_rubrique) {
+                  var this_check = $(element).parent('.detail_rub').children('.list-group').children('.detail_action_all').children('.col-xs-3').children('.detail_action_allS');
+                  this_check.attr('unchecked');
+  
+                }
+              }); */
+            });
+          });
+          //on annule le partage de la rubrique à tous les établissements
+          $('#loading_page_div_rmv').on('click',function() {
+            console.log(rbId_rubrique)
+            all_remove_share(rbId_rubrique);
+          }); 
+}
+
+//fonction permettant de partager une rubrique
+function partage_avance() {
+  $(".detail_action_allS").on('click', function(){
+    var rbPartage = $(this).val();
+    var rbIduser = $(this).parent('.col-xs-3').children('.rbIduser').val();
+    var rbId_rubrique = $(this).parent('.col-xs-3').parent('.detail_action_all').parent('.list-group').parent('.detail_rub').children('.rbId').val();
+    //alert('id_rubrique = '+rbId_rubrique+' Statut du partage = '+rbVisible+' id_user= '+rbIduser);
+    //on test si la rubrique à déjà été partagé
+    if (rbPartage==1) {
+      //console.log(rbPartage);
+      //on annule la rubrique
+      annule_partage(rbId_rubrique);
+      //$(this).val(0);       
+    }
+    else {
+      $('.main_row6 .loading_page').remove();
+      //affichage des options de partage
+      $('.main_row6').prepend('\
+        <div class="loading_page">\
+          <div class="text-mute loading_page_div">\
+            <span class="glyphicon glyphicon-remove"></span>\
+            <h3 class="text-info">Veuillez choisir les options de partage :</h3>\
+            <div class="loading_step"><span class="glyphicon glyphicon-globe"></span> <span>Partager avec tout le monde</span> <input type="radio" name="shareFor" class="shareForAll"></div>\
+            <div class="loading_step"><span class="glyphicon glyphicon-tower"></span> <span>Partager une administration</span> <input type="radio" name="shareFor" class="shareForOne"></div>\
+            <div class="loading_step forOneChoice hide">\
+              <h3>Ici figurent la liste des établissements avec qui partagés</h3>\
+            </div>\
+            <button class="btn btn-info">PARTAGER</button>\
+          </div>\
+        </div>\
+      ');
+      //affichage des details de partage à une administration
+      $('.shareForOne').on('click', function () {
+        $('.forOneChoice').removeClass('hide');
+        //on affiche les institutions
+        showAdministrations(rbId_rubrique);
+      });
+      //partage d'une rubrique à tous les établissements
+      $('.shareForAll').on('click', function () {
+        $('.forOneChoice').addClass('hide');
+        $('.forOneChoice div').remove();
+        $('.loading_page_div button').on('click',function() {
+          //on demarre une requette AJAX permettant de partager la rubrique sur toute la plateforme
+          all_share(rbId_rubrique);
+          
+        })
+      });
+      //on ferme la fenêtre de choix du partage
+      $('.loading_page div .glyphicon-remove').on('click', function(){
+        $('.loading_page').fadeOut(function(){
+          $(this).remove();
+          //nous devons deselectionner le bouton de partage où l'identifiant correspond à rbId_rubrique
+          $('.rbId').each(function (index, element) {
+            //console.log($(element).val())
+            if ($(element).val()==rbId_rubrique) {
+              var this_check = $(element).parent('.detail_rub').children('.list-group').children('.detail_action_all').children('.col-xs-3').children('.detail_action_allS');
+              this_check.attr('unchecked');
+
+            }
+          });
+        });
+      });          
+    }
+  });
+}
