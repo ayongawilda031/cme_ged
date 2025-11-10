@@ -7,6 +7,12 @@ $outil1 = new Outils($_GET, $db);
 $rubrique = new RubriquesManager($db);
 $dossier = new DossiersManager($db);
 $document = new DocumentsManager($db);
+
+//partage
+$partagee_man = new PartageeManager($db);
+$test_partage = '';
+//Finpartage
+
 $type_inst = $outil1->check_img($_GET)['groupe'];
 $id_inst = $outil1->check_img($_GET)['id_recup'];
 if ($type_inst == 'institution') {
@@ -52,11 +58,26 @@ else{
             $visible_rubrique = (int)$row->visible_rubrique();
             $share_rubrique = (int)$row->partage_rubrique();
             //on initialise les variables du bouton partagé
+            $test_partage = '';
             $attrshare_rubrique = 'unchecked';
             if ($row->partage_rubrique()==1) {
                 $attrshare_rubrique="checked";
                 $rbStyle = 'style="background:#1789d9 !important"';
+                $test_partage = 'toutes les institutions';
             }
+            //partage
+            //on recupère les données de partage correspondant à la rubrique
+            $partagee = $partagee_man->get($id_rubrique);
+            //var_dump(count($partagee));
+            if (count($partagee)>0) {
+                $test_partage = 'une institution';
+                if (count($partagee)>1) {
+                    $test_partage = ' '.count($partagee).' institutions';
+                }
+                $attrshare_rubrique="checked";
+                $rbStyle = 'style="background:#f19f1b !important; color:#fff !important;"';
+            }
+            //Finpartage
             //on verifie si la rubrique est masquée ou pas
             if ($visible_rubrique==0) {
               $attrvisible_rubrique ="checked";
@@ -70,6 +91,10 @@ else{
               if ($row->partage_rubrique()==1) {
                   $rbStyle = 'style="background:#1789d9 !important; color:#fff !important;"';
               }
+              
+                if (count($partagee)>0) {
+                    $rbStyle = 'style="background:#f19f1b !important; color:#fff !important;"';
+                }
             }
             $dossier_use = $dossier->getListRub($id_rubrique);
             $total = 0;
@@ -152,7 +177,17 @@ else{
                                 </div>
                             </li>
                             <?php
-                        }?>
+                        }
+                        //on teste si la rubrique a été partagée
+                        //var_dump($test_partage);
+                        if ($test_partage!='') {                        
+                            ?>
+                            <li class="list-group-item text-muted count_shr">
+                                <span class="traite_explo_span">Rubrique partagée avec :</span><span> <?=$test_partage?></span>
+                            </li>
+                            <?php
+                        }
+                        ?>
                     </ul>
                 </li>
                 <?php

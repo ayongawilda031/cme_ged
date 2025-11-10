@@ -4,11 +4,11 @@
 			<div class="div_nav">
 				<div class="navLink">
 					<a id="banner" href="index.php">
-						<img src="assets/img/USTM.png" alt="">
+						<img src="assets/img/CME.png" alt="">
 					</a>
 				</div>
 				<div class="navLink">
-					<span class="avnav_title">Université des Sciences et Techniques Masuku</span>
+					<span class="avnav_title">Cabinet Maitre ESSINGONE</span>
 				</div>
 				<div class="navLink">
 					<span id="navLinkHome">Accueil</span>
